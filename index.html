@@ -197,7 +197,7 @@ body.fight #mu,body.fight #fs{display:none}
 <div id="root">
 <div id="wrap"><canvas id="c" width="384" height="216"></canvas></div>
 
-<div id="studio" class="scr on"><video id="stV" autoplay muted playsinline preload="auto" poster="a/studio_logo.webp"><source src="a/studio.webm" type="video/webm"><source src="a/studio.mp4" type="video/mp4"></video></div><div id="title" class="scr alt"><div class="tall"></div><div class="ver">v11.2.7</div><img class="logo" src="a/logo.webp" alt="Хромований кулак Ю-Лія"><div class="menu">
+<div id="studio" class="scr on"><video id="stV" autoplay muted playsinline preload="auto" poster="a/studio_logo.webp"><source src="a/studio.webm" type="video/webm"><source src="a/studio.mp4" type="video/mp4"></video></div><div id="title" class="scr alt"><div class="tall"></div><div class="ver">v11.2.8</div><img class="logo" src="a/logo.webp" alt="Хромований кулак Ю-Лія"><div class="menu">
  <button class="btn" data-go="arcade"><i class="mic" style="background-position:0.000% 0"></i>БИТВА</button>
  <button class="btn" data-go="deck" id="deckB"><i class="mic" style="background-position:16.667% 0"></i>КАРТКИ</button>
  <button class="btn" data-go="recs"><i class="mic" style="background-position:33.333% 0"></i>РЕКОРДИ</button>
@@ -1294,7 +1294,7 @@ function select(title,_,allowKiri,exclude,vw){return new Promise(res=>{const sel
   $('upB').onclick=()=>{const q=prog(id),b=$('upB');if(q.lv>=LVMAX)return;if(q.xp<xpNeed(q.lv))return nope(b,'ТРЕБА ДОСВІДУ: '+(xpNeed(q.lv)-q.xp));if((ST.coins||0)<lvCost(q.lv))return nope(b,'БРАКУЄ МОНЕТ');
    ST.coins-=lvCost(q.lv);q.xp-=xpNeed(q.lv);q.lv++;setProg(id,q);sfx('ui_ok',.9);detail(id)};
   if($('stB'))$('stB').onclick=()=>{const q=prog(id),b=$('stB');if(q.st>=5)return;if(q.sh<SHN[q.st])return nope(b,'ТРЕБА КОПІЙ: '+(SHN[q.st]-q.sh));q.sh-=SHN[q.st];q.st++;setProg(id,q);sfx('go',.7);detail(id)};
-  $('selOk').onclick=()=>{sfx('ui_big',.8);res(vw?null:id)};if(vw){$('selOk').textContent='◀ ДО КОЛЕКЦІЇ'}};
+  $('selOk').onclick=()=>{sfx('ui_big',.8);res(vw?null:id)};if(vw)$('selOk').style.display='none'};
  $('detBack').onclick=()=>{if(vw){res(null);return}sel.classList.remove('det')};
  $('selBack').onclick=()=>{res(null);if(!vw)goTitle()};
  $('fSort').onclick=()=>{SORT=(SORT+1)%3;$('fSort').textContent='СОРТ.: '+SORTN[SORT];draw()};$('fSort').textContent='СОРТ.: '+SORTN[SORT];
