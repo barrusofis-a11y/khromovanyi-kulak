@@ -197,7 +197,7 @@ body.fight #mu,body.fight #fs{display:none}
 <div id="root">
 <div id="wrap"><canvas id="c" width="384" height="216"></canvas></div>
 
-<div id="studio" class="scr on"><video id="stV" autoplay muted playsinline preload="auto" poster="a/studio_logo.webp"><source src="a/studio.webm" type="video/webm"><source src="a/studio.mp4" type="video/mp4"></video></div><div id="title" class="scr alt"><div class="tall"></div><div class="ver">v11.2.10</div><img class="logo" src="a/logo.webp" alt="Хромований кулак Ю-Лія"><div class="menu">
+<div id="studio" class="scr on"><video id="stV" autoplay muted playsinline preload="auto" poster="a/studio_logo.webp"><source src="a/studio.webm" type="video/webm"><source src="a/studio.mp4" type="video/mp4"></video></div><div id="title" class="scr alt"><div class="tall"></div><div class="ver">v11.2.11</div><img class="logo" src="a/logo.webp" alt="Хромований кулак Ю-Лія"><div class="menu">
  <button class="btn" data-go="arcade"><i class="mic" style="background-position:0.000% 0"></i>БИТВА</button>
  <button class="btn" data-go="deck" id="deckB"><i class="mic" style="background-position:16.667% 0"></i>КАРТКИ</button>
  <button class="btn" data-go="recs"><i class="mic" style="background-position:33.333% 0"></i>РЕКОРДИ</button>
@@ -1263,9 +1263,9 @@ const xpNeed=lv=>150*lv,lvCost=lv=>200*lv,SHN=[0,2,4,8,15],TIERN=['ВУЛИЦЯ'
 function pmul(id){const p=prog(id);return 1+(p.st-1)*.12}
 function chipsUI(){ROOT.classList.toggle('nochips',(ST.city||0)<5)}
 function setProg(id,p){ST.prog=ST.prog||{};ST.prog[id]=p;save()}
-function rwToast(r){const c=r.coins||0,p=r.souls||0;if(!c&&!p)return;const o=document.createElement('div');o.className='rwT';o.innerHTML=(c?'<span>+'+c+' <i class="icc b"></i></span>':'')+(p?'<span>+'+p+' <i class="icp b"></i></span>':'')+'<small>баланс: '+(ST.coins||0)+' <i class="icc"></i>'+((ST.city||0)>=5||p?' · '+(ST.souls||0)+' <i class="icp"></i>':'')+'</small>';ROOT.appendChild(o);sfx('ui_ping',.6);setTimeout(()=>o.classList.add('out'),2600);setTimeout(()=>o.remove(),3100)}
-function grant(h,r){ST.coins=(ST.coins||0)+(r.coins||0);ST.souls=(ST.souls||0)+(r.souls||0);const p=prog(h);p.xp+=r.xp||0;setProg(h,p);
- if(r.shards)addCopy(r.shards[0],r.shards[1]);ST.txp=(ST.txp||0)+(r.xp||0);ST.plv=1+Math.floor(ST.txp/500);save();rwToast(r)}
+function rwToast(r){const c=r.coins||0,p=r.souls||0;if(!c&&!p)return;const o=document.createElement('div');o.className='rwT';o.innerHTML=(c?'<span>+'+c+' <i class="icc b"></i></span>':'')+(p?'<span>+'+p+' <i class="icp b"></i></span>':'');ROOT.appendChild(o);sfx('ui_ping',.6);setTimeout(()=>o.classList.add('out'),2600);setTimeout(()=>o.remove(),3100)}
+function grant(h,r,quiet){ST.coins=(ST.coins||0)+(r.coins||0);ST.souls=(ST.souls||0)+(r.souls||0);const p=prog(h);p.xp+=r.xp||0;setProg(h,p);
+ if(r.shards)addCopy(r.shards[0],r.shards[1]);ST.txp=(ST.txp||0)+(r.xp||0);ST.plv=1+Math.floor(ST.txp/500);save();if(!quiet)rwToast(r)}
 function statsOf(id){const c=CH[id],p=prog(id);const k=pmul(id);const atk=Math.round((c.punch.dmg*60+c.shot.dmg*25)*k);return{hp:Math.round(c.hp*16*k),atk,spd:Math.round(c.walk*50),pow:Math.round((c.hp*8+atk*2+c.walk*120)*k)}}
 const stars=n=>'★'.repeat(n)+'<s>'+'★'.repeat(5-n)+'</s>';
 let SORT=0,FILT=0,VIEW=0;const SORTN=['АТАКА',"ЗДОРОВ'Я","ІМ'Я"],FILTN=['ВСІ','МОЇ'];
@@ -1320,7 +1320,7 @@ function ladder(h,opp,i,rw){return new Promise(res=>{const n=opp.length,tier=Mat
   if(cur)g+=`<circle cx="${q[0]}" cy="${q[1]}" r="${q[2]+6}" fill="none" stroke="#ff2bd6" stroke-width="9"><animate attributeName="r" values="${q[2]+4};${q[2]+18};${q[2]+4}" dur="1s" repeatCount="indefinite"/></circle>`});
  g+=`<circle cx="${mx}" cy="${my}" r="54" fill="#000" stroke="${CH[h].col}" stroke-width="9"/><image href="a/face_${h}.webp" x="${mx-46}" y="${my-46}" width="92" height="92" clip-path="url(#tcm)"/></svg>`;
  $('mtn').innerHTML=g;const nx=i<n?opp[i]:null;
- $('ladT').innerHTML=`<div class="tt">ВЕЖА · ${TIERN[tier]}</div><div class="fl">${nx?'ПОВЕРХ '+(i+1)+' / '+n:'ВЕЖУ ПРОЙДЕНО!'}</div>${nx?`<div class="nx" style="color:${CH[nx].col}">${i===4||i===n-1?'БОС: ':'СУПЕРНИК: '}${CH[nx].name}</div>`:''}${rw?`<div class="rw">${rw}</div>`:''}<div class="wal"><i class="icc"></i>${ST.coins||0} &nbsp;·&nbsp; <i class="icp"></i>${ST.souls||0} &nbsp;·&nbsp; РІВЕНЬ ГРАВЦЯ ${ST.plv||1}</div><div class="hint">торкнись, щоб продовжити</div>`;
+ $('ladT').innerHTML=`<div class="tt">ВЕЖА · ${TIERN[tier]}</div><div class="fl">${nx?'ПОВЕРХ '+(i+1)+' / '+n:'ВЕЖУ ПРОЙДЕНО!'}</div>${nx?`<div class="nx" style="color:${CH[nx].col}">${i===4||i===n-1?'БОС: ':'СУПЕРНИК: '}${CH[nx].name}</div>`:''}${rw?`<div class="rw">${rw}</div>`:''}<div class="hint">торкнись, щоб продовжити</div>`;
  $('ladT').style.color='';showScr('ladder');sfx('ui_ok',.8);
  let done=false;const fin=()=>{if(done)return;done=true;$('ladder').onclick=null;res()};$('ladder').onclick=fin;setTimeout(fin,rw?6000:3200)})}
 async function arcade(h){const TOP=h==='toni'?'kiri':'toni',tier=Math.min(2,ST.tw||0);
@@ -1331,7 +1331,7 @@ async function arcade(h){const TOP=h==='toni'?'kiri':'toni',tier=Math.min(2,ST.t
  const next=async()=>{const o=opp[i],fl=i+1;const stage=fl===opp.length?'st_summit':stageFor(o,h);await ladder(h,opp,i,rw);rw='';await vs(h,o);
   startFight(h,o,stage,{arcade:true,top:fl===opp.length,lv:Math.min(4,1+((fl-1)/3|0)+tier+(fl===5?1:0)),pk:pmul(h),ok:1+(fl-1)*.03+tier*.12,onEnd:async win=>{
    const A=game.F[0],B=game.F[1];
-   if(!win){grant(h,{coins:5,xp:25});showRetry(()=>next(),'+5 <i class="icc"></i> · +25 досвіду');return}
+   if(!win){grant(h,{coins:5,xp:25},1);showRetry(()=>next(),'');return}
    const perfect=B.wins===0&&A.hp>=A.maxhp-.01;let c=Math.round(15*fl*(1+tier*.4)*(perfect?1.5:1)),x=100+(perfect?50:0);
    const r={coins:c,xp:x};let t=`ПЕРЕМОГА: +${c} <i class="icc"></i> · +${x} досвіду`+(perfect?' · ІДЕАЛЬНО!':'');
    if(fl===5||fl===opp.length){const big=fl!==5,sid=ORDER[Math.random()*ORDER.length|0],ns=big?15:5,bonus=big?500:150;r.coins+=bonus;r.souls=big?10:3;r.shards=[sid,ns];t+=`<br>${big?'ВЕЛИКИЙ СУНДУК':'СУНДУК'}: +${bonus} <i class="icc"></i> · +${r.souls} <i class="icp"></i> · ${ns} осколків «${CH[sid].name}»`}
@@ -1758,5 +1758,5 @@ window.__GP=GP;window.__CHT=cardHtml;window.__IMG=()=>IMG;window.__SCV=()=>SC;wi
 setTimeout(()=>{if(loaded<need){}},0);
 })();
 </script>
-<script>(()=>{const t=document.getElementById('title');t.classList.add('alt');const v=t.querySelector('.tbg');if(v){v.removeAttribute('autoplay');try{v.pause()}catch(e){}v.preload='none'}})()</script><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));(()=>{const CV="11.2.10";const chk=()=>fetch("./?vc="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/v11\.\d+\.\d+/);let busy=0;try{const g=window.__G&&__G();busy=!!(g&&g.F&&!document.querySelector(".scr.on"))}catch(e){}if(m&&m[0]!=="v"+CV&&!busy&&!sessionStorage.getItem("upd_"+m[0])){sessionStorage.setItem("upd_"+m[0],1);location.reload()}}).catch(()=>{});addEventListener("load",()=>setTimeout(chk,1500));document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})})()</script></body>
+<script>(()=>{const t=document.getElementById('title');t.classList.add('alt');const v=t.querySelector('.tbg');if(v){v.removeAttribute('autoplay');try{v.pause()}catch(e){}v.preload='none'}})()</script><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));(()=>{const CV="11.2.11";const chk=()=>fetch("./?vc="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/v11\.\d+\.\d+/);let busy=0;try{const g=window.__G&&__G();busy=!!(g&&g.F&&!document.querySelector(".scr.on"))}catch(e){}if(m&&m[0]!=="v"+CV&&!busy&&!sessionStorage.getItem("upd_"+m[0])){sessionStorage.setItem("upd_"+m[0],1);location.reload()}}).catch(()=>{});addEventListener("load",()=>setTimeout(chk,1500));document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})})()</script></body>
 </html>
