@@ -159,6 +159,35 @@ body.fight #mu,body.fight #fs{display:none}
 .imInv{display:flex;flex-direction:column;gap:4px;margin-top:6px;max-height:34cqh;overflow:auto}.imIt{display:flex;gap:6px;align-items:center;padding:4px 6px;border:1px solid #2d4a5a;border-radius:6px;background:rgba(0,20,30,.6);cursor:pointer}.imIt span{flex:1;min-width:0}.imIt em{font:900 11px ui-monospace,monospace;color:#4ff3ff;font-style:normal;white-space:nowrap}.imIt.no{opacity:.4}
 .imM{display:inline-block;width:14px;height:14px;background:url(a/rew.webp) 0 0/800% 100%;border-radius:3px;margin-left:1px}
 #dkFx .imP{margin-top:8px;text-align:left}
+.imI{flex:none;width:clamp(30px,10cqh,46px);aspect-ratio:1;background:url(a/imp_ic.webp) 0 0/2000% 100% no-repeat!important;border:none!important;filter:drop-shadow(0 0 3px #000)}
+.imM{display:inline-block;width:16px;height:16px;background:url(a/imp_ic.webp) 0 0/2000% 100% no-repeat!important;margin-left:1px}
+.imB{position:relative;flex:none;width:var(--z,clamp(42px,12cqh,58px));aspect-ratio:1;display:inline-block}
+.imB>.fr{position:absolute;inset:0;background:url(a/imp_fr.webp) 0 0/500% 100% no-repeat}
+.imB>.ic{position:absolute;inset:17%;background:url(a/imp_ic.webp) 0 0/2000% 100% no-repeat}
+.imB.lk>.ic{filter:brightness(0) opacity(.6)}.imB.lk>.fr{opacity:.5}
+.imB.em>b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#4ff3ff;font-size:1.4em;opacity:.7}.imB.em>.fr{opacity:.45}
+.imB>.st{position:absolute;left:0;right:0;bottom:-3px;text-align:center;font-size:9px;font-style:normal;color:#ffd84a;text-shadow:0 0 3px #000,0 0 2px #000;letter-spacing:-1px;line-height:1}
+.imS5{display:flex;gap:4px;justify-content:space-between}
+.imSl5{display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;padding:3px 1px;border-radius:8px;border:1px solid transparent;min-width:0;flex:1}
+.imSl5 small{font-size:8px;opacity:.75;white-space:nowrap}.imSl5.ask{border-color:#4ff3ff;background:rgba(79,243,255,.1)}.imSl5.lockd{opacity:.4}
+.imIt .imB{flex:none}.imIt>span:not(.imB){flex:1;min-width:0}.imIt.imCur{border-color:#ffd84a}.imIt.no{opacity:.45}.imIt.off{color:#ff6b7a}
+.imBon{font-size:10px;line-height:1.45;margin-top:6px;opacity:.9}
+.imV{background:linear-gradient(rgba(5,6,12,.3),rgba(5,6,12,.62)),url(a/imp_lab.webp) center/cover!important}
+.imRow{display:flex;align-items:center;gap:4px;margin:4px 0}.imRow>h4{width:58px;flex:none;font-size:10px;margin:0;letter-spacing:1px}
+.imCell{display:flex;flex-direction:column;align-items:center;flex:1;min-width:0;cursor:pointer;font-size:8px;border-radius:8px;padding:2px 0;border:1px solid transparent}
+.imCell.sel{border-color:#ffd84a;background:rgba(255,216,74,.1)}.imCell small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;margin-top:2px}
+.imBar{width:70%;height:3px;background:rgba(255,255,255,.15);margin-top:2px}.imBar i{display:block;height:100%;background:#ffd84a}
+.imDet{display:flex;gap:8px;align-items:center;border:1px solid;border-radius:10px;padding:6px;margin-top:6px;background:rgba(0,0,0,.55);font-size:11px;line-height:1.4;text-align:left}.imDet>div{flex:1}.imDet .btn{flex:none;font-size:11px;padding:6px 8px}
+.imSyL{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:5px}
+.imSy{display:flex;align-items:center;gap:6px;padding:4px;border:1px solid #334;border-radius:8px;text-align:left;font-size:10px;line-height:1.35}.imSy small{display:block;opacity:.85}.imSy.on{border-color:#ffd84a;background:rgba(255,216,74,.08)}
+.imSyI{flex:none;width:38px;height:38px;background:url(a/imp_syn.webp) 0 0/1000% 100% no-repeat}
+.imShop{background:linear-gradient(rgba(5,6,12,.35),rgba(5,6,12,.78)),url(a/imp_shop.webp) center/cover!important;margin-top:8px}
+.imCap{display:block;width:52px;height:52px;margin:0 auto;background:url(a/imp_cap.webp) 0 0/500% 100% no-repeat}
+.dkt.lockd{opacity:.45}
+#imFxO{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99999;pointer-events:none;background:radial-gradient(circle,rgba(0,0,0,.55),transparent 60%);animation:imfo 1.5s forwards}
+#imFxO .fx{position:absolute;width:260px;height:260px;left:50%;top:50%;margin:-150px 0 0 -130px;background:url(a/imp_fx.webp) 0 0/800% 100% no-repeat;animation:imfx .8s steps(7) forwards}
+#imFxO b{margin-top:12px;color:#ffd84a;font:900 20px sans-serif;text-shadow:0 0 10px #ff2bd6,0 0 3px #000}
+@keyframes imfx{to{background-position:100% 0}}@keyframes imfo{0%{opacity:0}10%{opacity:1}80%{opacity:1}100%{opacity:0}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0c0e18"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Хром. кулак"><link rel="apple-touch-icon" href="icon180.png?v=2"></head>
 <body class="splash">
@@ -166,7 +195,7 @@ body.fight #mu,body.fight #fs{display:none}
 <div id="root">
 <div id="wrap"><canvas id="c" width="384" height="216"></canvas></div>
 
-<div id="studio" class="scr on"><video id="stV" autoplay muted playsinline preload="auto" poster="a/studio_logo.webp"><source src="a/studio.webm" type="video/webm"><source src="a/studio.mp4" type="video/mp4"></video></div><div id="title" class="scr alt"><div class="tall"></div><div class="ver">v11.0.14</div><img class="logo" src="a/logo.webp" alt="Хромований кулак Ю-Лія"><div class="menu">
+<div id="studio" class="scr on"><video id="stV" autoplay muted playsinline preload="auto" poster="a/studio_logo.webp"><source src="a/studio.webm" type="video/webm"><source src="a/studio.mp4" type="video/mp4"></video></div><div id="title" class="scr alt"><div class="tall"></div><div class="ver">v11.1.0</div><img class="logo" src="a/logo.webp" alt="Хромований кулак Ю-Лія"><div class="menu">
  <button class="btn" data-go="arcade"><i class="mic" style="background-position:0.000% 0"></i>БИТВА</button>
  <button class="btn" data-go="deck" id="deckB"><i class="mic" style="background-position:16.667% 0"></i>КАРТКИ</button>
  <button class="btn" data-go="recs"><i class="mic" style="background-position:33.333% 0"></i>РЕКОРДИ</button>
@@ -577,23 +606,23 @@ function canBlock(f){if(game&&game.mod==='nobl')return false;return['idle','walk
 // type: 'mid','low','high','unb'
 const PWM={sam:.6};function pwk(f){return f.supCd>0?0:(f.cpu?(PWM[f.id]||1):1)*(f.erg||1)}
 const ERGL=[.5,.6,.72,.85,1];
-function applyHit(att,def,dmg,type,o={}){if(def.st==='ko')return'miss';if(att.id==='vex'&&!o.ech&&att.atk==='punch'&&att.kk&&att.combo===2)(att.ech=att.ech||[]).push({t:18,d:dmg*.5,ty:type==='unb'?'mid':type});let scr=0;if(att.id==='scal'&&att.atk!=='super'&&(def.mk||0)>=3&&frame-(def.mkT||0)<240){scr=1;type='unb';dmg*=1.5;def.mk=0}{const tm=TMUL(att,def);dmg*=tm;if(tm>1&&!(def.tpT>frame-40)){def.tpT=frame;fx.push({k:'cls',img:'cls_'+TYPE[att.id],x:def.x,y:def.y-(def.c?def.c.hh:90)-14,t:0})}}
+function applyHit(att,def,dmg,type,o={}){if(def.st==='ko')return'miss';if(impDodge(att,def,o))return'miss';if(att.x_strata&&def.hp<def.maxhp*.1)type='unb';if(att.id==='vex'&&!o.ech&&att.atk==='punch'&&att.kk&&att.combo===2)(att.ech=att.ech||[]).push({t:18,d:dmg*.5,ty:type==='unb'?'mid':type});let scr=0;if(att.id==='scal'&&att.atk!=='super'&&(def.mk||0)>=3&&frame-(def.mkT||0)<240){scr=1;type='unb';dmg*=1.5;def.mk=0}{const tm=TMUL(att,def);dmg*=tm;if(tm>1&&!(def.tpT>frame-40)){def.tpT=frame;fx.push({k:'cls',img:'cls_'+TYPE[att.id],x:def.x,y:def.y-(def.c?def.c.hh:90)-14,t:0})}}
  const blk=canBlock(def)&&(holdingBack(def,att)||def.in.k)&&type!=='unb'&&(type==='mid'||def.in.k||(type==='low'&&def.in.d)||(type==='high'&&!def.in.d));
  const dir=def.x>att.x?1:-1;
- if(blk&&!def.cpu&&frame-(def.kT??-99)<=9){def.kT=-99;def.st='guard';def.t=0;def.vx=dir*.8;def.pw=Math.min(300,def.pw+80*(def.erg||1));def.gb=Math.max(0,(def.gb||0)-10);flashTxt(def,'ІДЕАЛЬНО!');sfx('shield',.8);sfx('block',.9);hitstop=10;fx.push({k:'boom',x:def.x-dir*10,y:def.y-56,t:0,s:.8});if(Math.abs(att.x-def.x)<110&&att.atk&&att.atk!=='super'){att.atk=null;att.hb=null;att.combo=0;att.st='hurt';att.t=0;att.stun=24;att.vx=-dir*3.2}return'block'}
- if(blk){def.gb=(def.gb||0)+dmg*(att.cpu?DF().gb:1);if(def.gb>GBM(def)){def.gb=0;def.st='dizzy';def.t=0;def.stun=48;def.vx=dir*2;def.atk=null;def.hp-=dmg*.5;flashTxt(def,'БЛОК ПРОБИТО!');fx.push({k:'boom',x:def.x-dir*8,y:def.y-56,t:0,s:1.4});sfx('crash',.7);shake=8;hitstop=8;if(def.hp<=0){def.hp=0;ko(def,att)}return'hit'}def.st='blockstun';def.t=0;def.stun=o.bs||10;def.vx=dir*(o.push||2.4);def.hp-=dmg*Math.max(o.chip||0,.12);att.pw=Math.min(300,att.pw+dmg*2*pwk(att));def.pw=Math.min(300,def.pw+dmg*.9*pwk(def));if(o.chip)fx.push({k:'dmg',x:def.x,y:def.y-def.c.hh-4,t:0,v:Math.max(1,Math.round(dmg*(o.chip)*10)),c:'#aab'});
+ if(blk&&!def.cpu&&frame-(def.kT??-99)<=9){def.kT=-99;def.st='guard';def.t=0;def.vx=dir*.8;def.pw=Math.min(300,def.pw+80*(def.erg||1));def.gb=Math.max(0,(def.gb||0)-10);flashTxt(def,'ІДЕАЛЬНО!');impPB(def,att);sfx('shield',.8);sfx('block',.9);hitstop=10;fx.push({k:'boom',x:def.x-dir*10,y:def.y-56,t:0,s:.8});if(Math.abs(att.x-def.x)<110&&att.atk&&att.atk!=='super'){att.atk=null;att.hb=null;att.combo=0;att.st='hurt';att.t=0;att.stun=24;att.vx=-dir*3.2;if(def.x_prbr){att.st='down';att.vy=-4;att.vx=-dir*4.5}}return'block'}
+ if(blk){def.gb=(def.gb||0)+dmg*(att.cpu?DF().gb:1)*(1+(att.anvil||0));if(def.gb>GBM(def)){def.gb=0;def.st='dizzy';def.t=0;def.stun=48;def.vx=dir*2;def.atk=null;def.hp-=dmg*.5;flashTxt(def,'БЛОК ПРОБИТО!');fx.push({k:'boom',x:def.x-dir*8,y:def.y-56,t:0,s:1.4});sfx('crash',.7);shake=8;hitstop=8;if(def.hp<=0){def.hp=0;ko(def,att)}return'hit'}def.st='blockstun';def.t=0;def.stun=o.bs||10;def.vx=dir*(o.push||2.4);def.hp-=dmg*Math.max(o.chip||0,.12);att.pw=Math.min(300,att.pw+dmg*2*pwk(att));def.pw=Math.min(300,def.pw+dmg*.9*pwk(def));if(o.chip)fx.push({k:'dmg',x:def.x,y:def.y-def.c.hh-4,t:0,v:Math.max(1,Math.round(dmg*(o.chip)*10)),c:'#aab'});
   fx.push({k:'block',x:def.x-dir*8,y:def.y-(def.crouch?30:56),t:0,col:'#7ff'});sfx('block',.6);hitstop=3;
   if(def.hp<=0){def.hp=0;ko(def,att)}return'block'}
  if(att.id==='scal'){if(scr){flashTxt(att,'КРИТ!');fx.push({k:'kimg',im:'scalfx',n:'xcut',x:def.x,y:def.y-def.c.hh*.6,t:0,s:.22});sfx('crash',.5);o={...o,big:1}}else if(att.atk!=='super'&&!(frame-(def.mkT||-99)<6&&def.mk)){if(frame-(def.mkT||0)>=240)def.mk=0;def.mk=Math.min(3,(def.mk||0)+1);def.mkT=frame;if(def.mk===3)sfx('beep',.5)}}
- dmg*=att.dmgMul||1;if(game.mod==='rage'&&att.cpu)dmg*=1.5;if(att.atk==='super'&&att.stm)dmg*=(att.sup||1)/att.stm;let fly=0;{const inC=def.st==='hurt'||(def.st==='down'&&def.y<G-1);if(!inC)def.cdmg=0;const cap=def.maxhp*.3;if((def.cdmg||0)+dmg>cap){dmg=Math.max(0,cap-(def.cdmg||0));fly=1}def.cdmg=(def.cdmg||0)+dmg;if(o.big&&inC)fly=1}def.hp-=dmg;att.pw=Math.min(300,att.pw+dmg*3*pwk(att));def.pw=Math.min(300,def.pw+dmg*1.3*pwk(def));def.flash=6;fx.push({k:'dmg',x:def.x+(Math.random()-.5)*16,y:def.y-def.c.hh-6,t:0,v:Math.round(dmg*10),big:o.big,c:o.big?'#ffd400':'#fff'});if(o.big)camZ=1.07;
+ dmg*=att.dmgMul||1;dmg*=impDm(att,def,type,o);if(game.mod==='rage'&&att.cpu)dmg*=1.5;if(att.atk==='super'&&att.stm)dmg*=(att.sup||1)/att.stm;let fly=0;{const inC=def.st==='hurt'||(def.st==='down'&&def.y<G-1);if(!inC)def.cdmg=0;const cap=def.maxhp*.3;if((def.cdmg||0)+dmg>cap){dmg=Math.max(0,cap-(def.cdmg||0));fly=1}def.cdmg=(def.cdmg||0)+dmg;if(o.big&&inC)fly=1}def.hp-=dmg;att.pw=Math.min(300,att.pw+dmg*3*pwk(att));def.pw=Math.min(300,def.pw+dmg*1.3*pwk(def));def.flash=6;fx.push({k:'dmg',x:def.x+(Math.random()-.5)*16,y:def.y-def.c.hh-6,t:0,v:Math.round(dmg*10),big:o.big,c:o.big?'#ffd400':'#fff'});if(o.big)camZ=1.07;
  fx.push({k:o.big?'boom':'spark',x:def.x-dir*6,y:def.y-(type==='low'?20:58),t:0});if(o.big)hype=Math.max(hype,70);sfx(o.big?'hit2':'hit');sfx('flesh',o.big?.9:.6);sfx('thud',o.big?.75:.4);vo(def,'pain',o.big?1:.65);hitstop=o.big?7:4;if(o.big)shake=8;
- if(att.vamp&&att.hp>0)att.hp=Math.min(att.maxhp,att.hp+dmg*att.vamp);if(def.hp<=0){def.hp=0;ko(def,att);def.vx=dir*3;def.vy=-5;return'ko'}
- if(fly){def.st='down';def.t=0;def.vx=dir*5.5;def.vy=-6;def.atk=null;def.cdmg=0;sfx('whoosh',.7);return'hit'}
- if(o.kd||def.y<G-1){def.st='down';def.t=0;def.vx=dir*2.6;def.vy=-4.5;def.atk=null}
+ if(att.vamp&&att.hp>0)att.hp=Math.min(att.maxhp,att.hp+dmg*att.vamp*(o.proj&&att.x_elkrov?2:1));if(att.bheal&&att.hp>0&&def.hp<def.maxhp*.25)att.hp=Math.min(att.maxhp,att.hp+att.maxhp*.03);if(def.hp<=0){def.hp=0;ko(def,att);def.vx=dir*3;def.vy=-5;return'ko'}
+ if(fly){def.st='down';def.t=0;def.vx=dir*5.5*(def.kb||1);def.vy=-6;def.atk=null;def.cdmg=0;sfx('whoosh',.7);return'hit'}
+ if(o.kd||def.y<G-1){def.st='down';def.t=0;def.vx=dir*2.6*(def.kb||1);def.vy=-4.5;def.atk=null}
  else if(o.stun){def.st='dizzy';def.t=0;def.stun=o.stun;def.vx=0;def.atk=null}
- else{def.st='hurt';def.t=0;def.stun=o.hs||16;def.vx=dir*(o.push||2.8);def.atk=null}
+ else{def.st='hurt';def.t=0;def.stun=o.hs||16;def.vx=dir*(o.push||2.8)*(def.kb||1);def.atk=null}
  return'hit'}
-function ko(def,att){def.st='ko';def.t=0;def.atk=null;def.vy=-4;vo(def,'die');hype=240;if(game.round.over)return;game.round.over=1;game.round.winner=att;game.round.t=0;sfx('crash');shake=12;hitstop=14;camZ=1.12}
+function ko(def,att){if(impRev(def))return;def.st='ko';def.t=0;def.atk=null;def.vy=-4;vo(def,'die');hype=240;if(game.round.over)return;game.round.over=1;game.round.winner=att;game.round.t=0;sfx('crash');shake=12;hitstop=14;camZ=1.12}
 
 function mvOk(f,n){if((f.mv==null?3:f.mv)>=n)return true;f.buf.b=f.buf.c=f.buf.s=0;return false}
 function SUPN(id){return id==='mandr'?'ОСТАННІЙ СВІТАНОК':id==='kiri'?'КРИВАВИЙ ШКВАЛ':id==='toni'?'СОЛО НА БІС':id==='cent'?'ВИРОК':id==='tsum'?'КЛІТКА КОДУ':id==='lys'?'РОЗГІН':id==='rena'?'ПРОТОКОЛ':'СУПЕР'}
@@ -612,7 +641,7 @@ const DMV=[1,2,3];
 function startAttack(f,kind){const c=f.c;f.atk=kind;f.at=0;f.hit=false;
  if(kind==='punch'||kind==='cpunch'||kind==='apunch')sfx('swing');
  if(kind==='heavy'){sfx('swing',1.3);sfx('whoosh',.6)}if(kind==='spinb'){f.face=-f.face;sfx('whoosh',.8)}
- if(kind==='super'){if(!f.cpu&&game&&!game.pvp)qAdd('sup');f.supCd=f.cpu?540:0;f.pw=Math.max(0,f.pw-300);f.grab=0;f.smiss=0;sfx('superon');vo(f,'cry')}
+ if(kind==='super'){if(!f.cpu&&game&&!game.pvp)qAdd('sup');f.supCd=f.cpu?540:0;f.pw=Math.max(0,f.pw-300);if(f.supRet)f.pw=Math.min(300,f.pw+f.supRet);f.grab=0;f.smiss=0;sfx('superon');vo(f,'cry')}
  if(kind==='special'){f.pw=Math.max(0,f.pw-150);flashTxt(f,'ЧІП!');if(c.sp==='dash'||c.sp==='kdash'||c.sp==='charge'){f.inv=8}}
  f.st=kind==='cmb'||kind==='throw'?'heavy':kind==='apunch'||kind==='ashot'?f.st:kind==='bdash'?'walk':kind}
 function flashTxt(f,t){fx.push({k:'txt',x:f.x,y:f.y-110,t:0,txt:t,col:f.c.col})}
@@ -632,7 +661,7 @@ function updFighter(f,o){const c=f.c,inp=f.in,pin=f.pin;
  if(!f.cpu){for(const k of['b','c','s'])if(inp[k]&&!(f.buf[k]>0))f.buf[k]=2;for(const[k,cst,ml]of[['b',70,1],['c',150,2],['s',300,3]])if(inp[k]&&!pin[k]&&mvOk(f,ml)&&(f.pw||0)<cst&&frame-(f.lowT||0)>40){f.lowT=frame;flashTxt(f,'МАЛО ЕНЕРГІЇ');sfx('ui_err',.45);const e=document.querySelector('#ctl .sq[data-k='+k+']');if(e){e.classList.remove('nope');void e.offsetWidth;e.classList.add('nope')}}}
  if(f.supCd>0)f.supCd--;if(f.inv>0)f.inv--;if(f.id==='vex'&&game.round&&game.round.phase==='intro'&&game.round.n===1){const rt=game.round.t;if(rt===4||rt===40||rt===70||rt===96)sfx('beep',.45);if(rt===110){fx.push({k:'kimg',im:'vexfx',n:'swirl',x:f.x,y:G-50,t:0,s:.3});sfx('shield',.6)}}
  if(f.id==='vex'){if(f.st==='win'){if(!f.wcl){const hr=f.hp/f.maxhp,n=Math.min(6,2+(hr>.5?1:0)+(hr>.85?1:0)+((o.wins||0)===0?1:0)+(f.wins>=1?1:0)),RW=['win','taunt','intro','heavy','side','axe'],L=camX+W/2-VH()+24,Rr=camX+W/2+VH()-24;f.wcl=[];for(let i=0;i<n;i++){const sd=i%2?1:-1,dx=sd*(48+(i>>1)*44);f.wcl.push({x:Math.max(L,Math.min(Rr,f.x+dx)),row:RW[i%RW.length],d:8+i*12,sp:3+(i%3),fc:Math.random()<.5?1:-1})}if(n>=5)flashTxt(f,'ЛЕГЕНДАРНО!')}for(const c of f.wcl)if(f.t===c.d){fx.push({k:'kimg',im:'vexfx',n:'swirl',x:c.x,y:G-50,t:0,s:.25});sfx('beep',.35)}}else f.wcl=null}
- if(f.tlCd>0)f.tlCd--;if(f.mir>0)f.mir--;if(f.st==='ko'||f.st==='win')f.mir=0;if(f.id==='vex'){if(f.mir>0&&o.st!=='ko'&&f.cl){for(const c of f.cl){c.in++;const tx=o.x+c.s*46;c.x+=(tx-c.x)*.15;c.t++;if(c.a<0&&c.t>=38){c.a=0;c.mv=['front','round','hook','axe','side','low'][Math.random()*6|0];sfx('swing',.5)}if(c.a>=0){c.a++;if(c.a===12&&Math.abs(c.x-tx)<24&&o.st!=='down'){applyHit(f,o,3.4,'mid',{ech:1,hs:6,push:0,chip:.15});fx.push({k:'kimg',im:'vexfx',n:'star',x:o.x-c.s*12,y:o.y-o.c.hh*.6,t:0,s:.12})}if(c.a>=24){c.a=-1;c.t=0}}}}else if(f.cl){for(const c of f.cl)fx.push({k:'kimg',im:'vexfx',n:'dissolve',x:c.x,y:G-50,t:0,s:.25});f.cl=null}}if(f.ech&&f.ech.length){for(const e of f.ech)e.t--;const rd=f.ech.filter(e=>e.t<=0);f.ech=f.ech.filter(e=>e.t>0);for(const e of rd)if(o.st!=='ko'&&o.st!=='down'){applyHit(f,o,e.d,e.ty,{ech:1,hs:4,push:.4,chip:.1});fx.push({k:'kimg',im:'vexfx',n:'star',x:o.x,y:o.y-o.c.hh*.6,t:0,s:.14});sfx('beep',.3)}}if(f.gb>0)f.gb=Math.max(0,f.gb-.12);if(f.flash>0)f.flash--;f.t++;if(f.id==='saburo'){if(f.lh==null)f.lh=f.hp;if(f.hp<f.lh&&f.hp>0)f.grey=Math.min(f.maxhp-f.hp,(f.grey||0)+(f.lh-f.hp)*.4);f.grey=Math.max(0,(f.grey||0)-.03);f.lh=f.hp}if(f.pw==null)f.pw=100;if(game.round&&game.round.phase==='fight'&&f.pw<300)f.pw=Math.min(300,f.pw+(f.cpu?DF().pw:.17)*(f.pwB||1)*pwk(f));
+ if(f.tlCd>0)f.tlCd--;if(f.mir>0)f.mir--;if(f.st==='ko'||f.st==='win')f.mir=0;if(f.id==='vex'){if(f.mir>0&&o.st!=='ko'&&f.cl){for(const c of f.cl){c.in++;const tx=o.x+c.s*46;c.x+=(tx-c.x)*.15;c.t++;if(c.a<0&&c.t>=38){c.a=0;c.mv=['front','round','hook','axe','side','low'][Math.random()*6|0];sfx('swing',.5)}if(c.a>=0){c.a++;if(c.a===12&&Math.abs(c.x-tx)<24&&o.st!=='down'){applyHit(f,o,3.4,'mid',{ech:1,hs:6,push:0,chip:.15});fx.push({k:'kimg',im:'vexfx',n:'star',x:o.x-c.s*12,y:o.y-o.c.hh*.6,t:0,s:.12})}if(c.a>=24){c.a=-1;c.t=0}}}}else if(f.cl){for(const c of f.cl)fx.push({k:'kimg',im:'vexfx',n:'dissolve',x:c.x,y:G-50,t:0,s:.25});f.cl=null}}if(f.ech&&f.ech.length){for(const e of f.ech)e.t--;const rd=f.ech.filter(e=>e.t<=0);f.ech=f.ech.filter(e=>e.t>0);for(const e of rd)if(o.st!=='ko'&&o.st!=='down'){applyHit(f,o,e.d,e.ty,{ech:1,hs:4,push:.4,chip:.1});fx.push({k:'kimg',im:'vexfx',n:'star',x:o.x,y:o.y-o.c.hh*.6,t:0,s:.14});sfx('beep',.3)}}if(f.gb>0)f.gb=Math.max(0,f.gb-.12);if(f.flash>0)f.flash--;f.t++;if(f.id==='saburo'){if(f.lh==null)f.lh=f.hp;if(f.hp<f.lh&&f.hp>0)f.grey=Math.min(f.maxhp-f.hp,(f.grey||0)+(f.lh-f.hp)*.4);f.grey=Math.max(0,(f.grey||0)-.03);f.lh=f.hp}if(f.pw==null)f.pw=100;if(game.round&&game.round.phase==='fight'&&f.pw<300)f.pw=Math.min(300,f.pw+(f.cpu?DF().pw:.17)*(f.pwB||1)*pwk(f));impTick(f);
  if(inp.k&&!pin.k)f.kT=frame;if(game.mod==='regen'&&f.hp>0&&f.hp<f.maxhp&&game.round&&game.round.phase==='fight')f.hp=Math.min(f.maxhp,f.hp+f.maxhp*.0006);
  const ground=f.y>=G-.01;
  const free=['idle','walk','crouch','guard'].includes(f.st);
@@ -654,10 +683,10 @@ function updFighter(f,o){const c=f.c,inp=f.in,pin=f.pin;
  else if(f.atk&&f.hit&&f.at>3&&!['special','super','fin','shot','cshot','ashot','taunt','throw','intro','vwall'].includes(f.atk)&&((f.buf.c&&f.pw>=150&&mvOk(f,2))||(f.buf.s&&f.pw>=300&&mvOk(f,3)))){const k=f.buf.s&&f.pw>=300&&mvOk(f,3)?'super':'special';f.buf.s=0;f.buf.c=0;f.atk=null;f.combo=0;f.hb=null;startAttack(f,k)}
  else if(f.atk==='bdash'&&f.buf.a&&f.at>2){f.buf.a=0;f.atk=null;startAttack(f,'spinb')}
   else if(f.atk){updAttack(f,o)}
- else if(f.st==='jump'){if(f.buf.a||(!f.ja&&f.vy>-2.2)){f.buf.a=0;f.ja=1;f.atk='apunch';f.at=0;f.hit=false;sfx('swing')}else if(f.buf.b&&!f.proj&&f.pw>=70&&mvOk(f,1)){f.buf.b=0;f.pw-=70;f.atk='ashot';f.at=0}}
+ else if(f.st==='jump'){if(f.buf.a||(!f.ja&&f.vy>-2.2)){f.buf.a=0;f.ja=1;f.atk='apunch';f.at=0;f.hit=false;sfx('swing')}else if(f.buf.b&&!f.proj&&f.pw>=SHC(f)&&mvOk(f,1)){f.buf.b=0;f.pw-=SHC(f);f.atk='ashot';f.at=0}}
  else if(free){
   f.crouch=!!inp.d;
-  if(inp.k&&!((f.buf.s&&f.pw>=300&&(f.mv==null?3:f.mv)>=3)||(f.buf.c&&f.pw>=150&&(f.mv==null?3:f.mv)>=2)||(f.buf.b&&!f.proj&&f.pw>=70&&(f.mv==null?3:f.mv)>=1))){f.st='guard';f.vx=0;f.crouch=!!inp.d}
+  if(inp.k&&!((f.buf.s&&f.pw>=300&&(f.mv==null?3:f.mv)>=3)||(f.buf.c&&f.pw>=150&&(f.mv==null?3:f.mv)>=2)||(f.buf.b&&!f.proj&&f.pw>=SHC(f)&&(f.mv==null?3:f.mv)>=1))){f.st='guard';f.vx=0;f.crouch=!!inp.d}
   else if(f.buf.f&&f.swT>0){f.buf.f=0;f.swT=0;startAttack(f,'fin')}
   else if((f.c.poses||{}).taunt&&(f.buf.t||(f.cpu&&o.st==='down'&&o.t===4&&Math.random()<.25&&Math.abs(o.x-f.x)>80))){f.buf.t=0;startAttack(f,'taunt')}
   else if(f.buf.s&&f.pw>=300&&mvOk(f,3)){f.buf.s=0;startAttack(f,'super')}
@@ -665,10 +694,10 @@ function updFighter(f,o){const c=f.c,inp=f.in,pin=f.pin;
   else if(f.buf.h){f.buf.h=0;startAttack(f,Math.abs(o.x-f.x)<62&&o.y>=G-1&&o.st!=='down'?'throw':'heavy')}
   else if(f.buf.e){f.buf.e=0;startAttack(f,'bdash')}
   else if(f.buf.a){f.buf.a=0;startAttack(f,f.crouch?'cpunch':holdingBack(f,o)?'spinb':'punch')}
-  else if(f.buf.b&&!f.proj&&f.pw>=70&&mvOk(f,1)){f.buf.b=0;f.pw-=70;startAttack(f,f.crouch?'cshot':'shot')}
+  else if(f.buf.b&&!f.proj&&f.pw>=SHC(f)&&mvOk(f,1)){f.buf.b=0;f.pw-=SHC(f);startAttack(f,f.crouch?'cshot':'shot')}
   else if(inp.u&&!f.crouch){f.st='jump';f.t=0;f.ja=0;f.vy=-7.4;f.vx=(inp.r?1:inp.l?-1:0)*2.5;f.crouch=false}
   else if(f.crouch){f.st='crouch';f.vx=0}
-  else if(inp.l||inp.r){const d=inp.r?1:-1;f.st='walk';f.vx=d*(d===f.face?c.walk:c.walk*.75)}
+  else if(inp.l||inp.r){const d=inp.r?1:-1;f.st='walk';f.vx=d*(d===f.face?c.walk:c.walk*.75)*(f.spdM||1)}
   else{f.st='idle';f.vx=0}
  }
  if(f.pend>0){f.pend--;if(f.pend===0){const s=c.shot;projs.push({own:f,x:f.x+f.face*24,y:f.y-c.hh*.7+(f.crouch?40:0),vx:f.face*s.spd,vy:0,dmg:s.dmg,type:f.crouch?'low':'mid',kind:'gun2',t:0,life:200});sfx('shot',.4)}}
@@ -699,7 +728,7 @@ function updAttack(f,o){const c=f.c,k=f.atk;f.at++;
   if(f.at===1){sfx('swing',1.4);sfx('whoosh',.7);flashTxt(f,ce==='sig'?(SIGN[f.id]||'ФІРМОВЕ!'):CMBN[ce])}
   f.vx=f.at<8?f.face*(ce==='push'?3.8:ce==='sig'?3:1.2):f.vx*.6;
   if(f.at>=6&&f.at<13&&!f.hit){const rng=p.rng*1.2,hb=ce==='sweep'?{x:f.face>0?f.x+2:f.x-2-rng,y:f.y-30,w:rng,h:30}:{x:f.face>0?f.x+2:f.x-2-rng,y:f.y-c.hh,w:rng,h:c.hh*.85};f.hb=hb;
-   if(ov(hb,hurtbox(o))){f.hit=true;const r=applyHit(f,o,p.dmg*(ce==='sig'?2.3:1.6),ce==='sig'?'unb':ce==='sweep'?'low':'mid',{big:1,hs:22,push:ce==='push'?6:2,bs:14});
+   if(ov(hb,hurtbox(o))){f.hit=true;const r=applyHit(f,o,p.dmg*(ce==='sig'?(f.sigM||2.3):1.6),ce==='sig'?'unb':ce==='sweep'?'low':'mid',{big:1,hs:22,push:ce==='push'?6:2,bs:14});
     if(r==='hit'&&o.st!=='ko'){f.pw=Math.min(300,f.pw+(ce==='sig'?100:60)*(f.erg||1));
      if(ce==='up'){o.st='down';o.t=0;o.vy=-8.8;o.vx=f.face*1.1;o.atk=null}
      else if(ce==='push'){o.st='down';o.t=0;o.vy=-3.6;o.vx=f.face*7.8;o.atk=null;shake=Math.max(shake,8)}
@@ -707,7 +736,7 @@ function updAttack(f,o){const c=f.c,k=f.atk;f.at++;
      else{o.st='down';o.t=0;o.vy=-5.5;o.vx=f.face*5;o.atk=null;fx.push({k:'boom',x:o.x,y:o.y-50,t:0,s:1.6});camZ=1.1;shake=10}}}}else f.hb=null;
   if(f.at>(ce==='up'?20:26)+(f.id==='vex'&&ce==='push'?14:0)){f.atk=null;f.st='idle';f.hb=null;f.cmb=null}}
  else if(k==='throw'){if(f.at<5)f.vx=f.face*2;else f.vx=0;
-  if(f.at===6&&!f.hit){const d=Math.abs(o.x-f.x);if(d<68&&o.y>=G-1&&!['down','ko','thrown'].includes(o.st)&&!(o.inv>0)&&o.atk!=='super'){f.hit=true;o.atk=null;o.st='idle';flashTxt(f,'КИДОК!');const r=applyHit(f,o,c.punch.dmg*1.6,'unb',{big:1});if(r==='hit'&&o.st!=='ko'){o.st='down';o.t=0;o.vy=-6.5;o.vx=f.face*4.5;o.gb=0}sfx('crash',.6);shake=Math.max(shake,6)}else sfx('swing',.7)}
+  if(f.at===6&&!f.hit){const d=Math.abs(o.x-f.x);if(d<68&&o.y>=G-1&&!['down','ko','thrown'].includes(o.st)&&!(o.inv>0)&&o.atk!=='super'&&!impEsc(o)){f.hit=true;o.atk=null;o.st='idle';flashTxt(f,'КИДОК!');const r=applyHit(f,o,c.punch.dmg*1.6,'unb',{big:1});if(r==='hit'&&o.st!=='ko'){o.st='down';o.t=0;o.vy=-6.5;o.vx=f.face*4.5;o.gb=0}sfx('crash',.6);shake=Math.max(shake,6)}else sfx('swing',.7)}
   if(f.at>(f.hit?22:32)){f.atk=null;f.st='idle';f.hb=null}}
  else if(k==='heavy'&&f.id==='vex'){const p=c.punch;if(f.at<5)f.vx=f.face*2;else if(f.at<22)f.vx=f.face*7.5;else f.vx*=.7;f.lowp=f.at<24?1:0;if(f.at===6)sfx('whoosh',.9);
   if(f.at>=6&&f.at<22&&!f.hit){const hb={x:f.face>0?f.x:f.x-60,y:f.y-26,w:60,h:26};f.hb=hb;if(ov(hb,hurtbox(o))){f.hit=true;applyHit(f,o,p.dmg*1.5,'low',{kd:1,big:1,chip:.2,bs:14,push:2})}}else f.hb=null;
@@ -860,7 +889,7 @@ function updProjs(F){for(const p of projs){p.t++;p.life--;
   if(p.kind==='vwall'&&!p.dead)for(const q of projs)if(q!==p&&q.own!==p.own&&!q.dead&&q.kind!=='nade'&&q.kind!=='flame'&&Math.abs(q.x-p.x)<26&&Math.abs(q.y-p.y)<46){q.own=p.own;q.vx=-(q.vx||Math.sign(p.vx)*6)*1.15;q.vy=-(q.vy||0);q.rf=1;q.t=0;q.x=p.x+Math.sign(p.vx)*28;fx.push({k:'kimg',im:'vexfx',n:'shards',x:q.x,y:q.y,t:0,s:.12});sfx('block',.5)}
   if(p.life<=0||p.dead)continue;
   const tgt=F.find(f=>f!==p.own);const hb=hurtbox(tgt);const pb=p.kind==='vwall'?{x:p.x-14,y:p.y-42,w:28,h:84}:{x:p.x-5,y:p.y-4,w:10,h:8};
-  if(ov(pb,hb)){if(p.kind==='nade'){explode(p);continue}p.dead=1;if(p.kind==='rocket'){fx.push({k:'kimg',im:'cfx',n:'exp',x:p.x,y:p.y,t:0,s:.34});sfx('boom',.6);shake=6}if(p.kind==='vwall'){fx.push({k:'kimg',im:'vexfx',n:'hexbrk',x:p.x,y:p.y,t:0,s:.32});shake=7;sfx('crash',.5)}applyHit(p.own,tgt,p.dmg,p.type,{chip:.2,big:p.big||p.kind==='rico',hs:p.big?22:14,push:p.big?3.6:2.4,kd:p.kind==='vwall'?1:0})}}
+  if(ov(pb,hb)){if(p.kind==='nade'){explode(p);continue}p.dead=1;if(p.kind==='rocket'){fx.push({k:'kimg',im:'cfx',n:'exp',x:p.x,y:p.y,t:0,s:.34});sfx('boom',.6);shake=6}if(p.kind==='vwall'){fx.push({k:'kimg',im:'vexfx',n:'hexbrk',x:p.x,y:p.y,t:0,s:.32});shake=7;sfx('crash',.5)}applyHit(p.own,tgt,p.dmg,p.type,{proj:1,chip:.2,big:p.big||p.kind==='rico',hs:p.big?22:14,push:p.big?3.6:2.4,kd:p.kind==='vwall'?1:0})}}
  // projectile clash
  for(const a of projs)for(const b of projs)if(a!==b&&a.own!==b.own&&!a.dead&&!b.dead&&a.kind!=='nade'&&b.kind!=='nade'&&a.kind!=='flame'&&b.kind!=='flame'&&a.kind!=='vwall'&&b.kind!=='vwall'&&Math.abs(a.x-b.x)<10&&Math.abs(a.y-b.y)<12){a.dead=b.dead=1;fx.push({k:'spark',x:(a.x+b.x)/2,y:a.y,t:0});sfx('block',.4)}
  projs=projs.filter(p=>p.life>0&&!p.dead);
@@ -890,7 +919,7 @@ function aiThink(f,o){const a=f.ai,lv=f.lv;const k={l:0,r:0,u:0,d:0,a:0,b:0,c:0,
  a.keys=k;return k}
 
 // ---------- round control
-function newRound(){const g=game;g.F[0].x=WW/2-62;g.F[1].x=WW/2+62;camX=WW/2-W/2;for(const f of g.F){Object.assign(f,{y:G,vx:0,vy:0,st:'idle',t:0,atk:null,hp:f.maxhp,stun:0,inv:0,crouch:false,flash:0,pend:0,slow:0,kst:0,pw:100,combo:0,under:0,hpg:f.maxhp,grey:0,lh:null});f.face=f===g.F[0]?1:-1}
+function newRound(){const g=game;g.F[0].x=WW/2-62;g.F[1].x=WW/2+62;camX=WW/2-W/2;for(const f of g.F){Object.assign(f,{y:G,vx:0,vy:0,st:'idle',t:0,atk:null,hp:f.maxhp,stun:0,inv:0,crouch:false,flash:0,pend:0,slow:0,kst:0,pw:100,combo:0,under:0,hpg:f.maxhp,grey:0,lh:null});f.face=f===g.F[0]?1:-1;impRound(f)}
  projs=[];fx=[];g.round={n:(g.round?g.round.n:0)+1,t:0,time:(g.mod==='time'?30:90)*60,over:0,winner:null,phase:'intro'};}
 const FATM={saburo_toni:['sab_toni','sab_toni_g'],toni_saburo:['toni_sab'],mandr_saburo:['mandr_sab'],mandr_toni:['mandr_toni'],rena_lys:['ren_lys'],lys_rena:['lys_ren'],rena_toni:['ren_toni'],scal_lys:['scal_lys'],lys_scal:['lys_scal'],cent_rena:['cent_ren'],cent_mandr:['cent_mandr']};
 function fatPre(a,b){for(const p of [a+'_'+b,b+'_'+a])for(const k of FATM[p]||[]){const c=CINE[k];if(c&&c.vid)vidGet(c.vid)}}
@@ -919,7 +948,7 @@ function tutTick(g,A,B){const t=g.tut;if(t.s>=5)return;t.t=(t.t||0)+1;A.hp=Math.
  else if(t.s===4){if(t.u>60)tutEnd(g)}}
 function startFight(p1,p2,stage,opts){tutUI(null);{const o=document.getElementById('tutO');if(o)o.remove()}try{fatPre(p1,p2)}catch(e){}game={mode:'fight',mod:opts.mod||null,stage,tut:opts.tut?{s:0,t:0}:null,arcade:opts.arcade,pvp:opts.pvp,lv:opts.lv||0,ads:rollAds(stage)};
  const a=mkF(p1,0,110,1,false),b=mkF(p2,1,W-110,-1,!opts.pvp,Math.max(0,Math.min(4,(opts.lv||0)+DF().lv)));game.F=[a,b];for(const f of game.F){f.hp=f.c.hp*1.6*(f.cpu?DF().hp:1)*(f.cpu&&opts.top?1.2:1);f.maxhp=f.hp;f.dmgMul=f.cpu?DF().dm*(opts.top?1.12:1):1}
- if(opts.pk){a.hp*=opts.pk;a.maxhp=a.hp;a.dmgMul*=opts.pk}if(!opts.pvp)fxPlayer(a);a.erg=opts.pvp?.75:ERGL[Math.min(LVMAX,prog(a.id).lv)-1];b.erg=opts.pvp?.75:.68;a.mv=opts.pvp?3:plMv(a.id);b.mv=opts.pvp?3:(opts.mv!=null?opts.mv:DMV[ST.diff==null?1:ST.diff]);mvHud(a);if(opts.ok){b.hp*=opts.ok;b.maxhp=b.hp;b.dmgMul*=opts.ok}if(opts.mod==='glass')for(const f of game.F){f.maxhp*=.3;f.hp=f.maxhp}if(opts.mod==='sup')for(const f of game.F)f.pwB=(f.pwB||1)*2;
+ if(opts.pk){a.hp*=opts.pk;a.maxhp=a.hp;a.dmgMul*=opts.pk}if(!opts.pvp)fxPlayer(a);a.erg=opts.pvp?.75:ERGL[Math.min(LVMAX,prog(a.id).lv)-1];b.erg=opts.pvp?.75:.68;if(!opts.pvp)impPost(a,b);a.mv=opts.pvp?3:plMv(a.id);b.mv=opts.pvp?3:(opts.mv!=null?opts.mv:DMV[ST.diff==null?1:ST.diff]);mvHud(a);if(opts.ok){b.hp*=opts.ok;b.maxhp=b.hp;b.dmgMul*=opts.ok}if(opts.mod==='glass')for(const f of game.F){f.maxhp*=.3;f.hp=f.maxhp}if(opts.mod==='sup')for(const f of game.F)f.pwB=(f.pwB||1)*2;
  game.round=null;newRound();showScr(null);$('ctl').style.visibility='';{const n=SPN[p1]||['СПЕЦ 1','СПЕЦ 2'];}for(const k in PULSE)PULSE[k]=0;$('ctl').classList.toggle('on',isTouch&&!opts.pvp);{const TONI=['mus_toni_glam.mp3','mus_toni_rock.mp3','mus_steel_swagger.mp3'],rnd=a=>a[Math.random()*a.length|0];playMusic(stage==='st_concert'?rnd(TONI):stage==='st_jungle'?'mus_jungle.mp3':nextDyn())};game.onEnd=opts.onEnd}
 
 load('fat_sab_toni','a/fat_sab_toni.webp');
@@ -1070,7 +1099,7 @@ function hud(){const g=game,[A,B]=g.F,R=g.round,F=FONT;
  if(R.over&&R.t>40&&R.t<120){const P=game.F[0];let t,c='#fff';{const k=R.t-40;let done=false;if(!R.winner)done=drawTx('draw',k,80,H*.42,H*.24);else if(R.winner.wins>=1){if(g.pvp){drawTx(R.winner===P?'p1':'p2',k,80,H*.32,H*.18);done=drawTx('winner',k,80,H*.52,H*.22)}else if(R.winner===P)done=drawTx('win',k,80,H*.42,H*.26)}var txDone=done}if(!R.winner)t='НІЧИЯ';else if(R.winner.wins<1){t=R.winner.c.name;c=R.winner===P?'#ffd400':'#ff3b3b'}else if(R.winner===P){t='ПЕРЕМОГА';c='#ffd400'}else{t='ПОРАЗКА';c='#ff3b3b'}
   if(t&&!txDone){const k=R.t-40,a=Math.min(1,k/8,(80-k)/12),sz=20+Math.max(0,8-k)*1.5;ctx.save();ctx.globalAlpha=Math.max(0,a);ctx.font=`900 ${sz}px Impact,"Arial Black",sans-serif`;ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='rgba(0,0,0,.85)';ctx.strokeText(t,W/2,H-12);ctx.fillStyle=c;ctx.fillText(t,W/2,H-12);ctx.restore()}}
  else if(R.over&&R.timeup&&R.t>4)banner('ЧАС ВИЙШОВ','rgba(170,8,20,.92)',R.t-4,36);
- const pw=A.pw||0;[['b',70],['c',150],['s',300]].forEach(([k,c])=>{const q=Math.min(1,pw/c);document.querySelector(`.sq[data-k=${k}] u`).style.height=q*100+'%';document.querySelector(`.sq[data-k=${k}]`).style.setProperty('--p',q.toFixed(2))});document.querySelector('.sq[data-k=b]').classList.toggle('rdy',pw>=70&&!A.proj);document.querySelector('.sq[data-k=c]').classList.toggle('rdy',pw>=150);document.querySelector('.sq[data-k=s]').classList.toggle('rdy',pw>=300)}
+ const pw=A.pw||0;[['b',70],['c',150],['s',300]].forEach(([k,c])=>{const q=Math.min(1,pw/c);document.querySelector(`.sq[data-k=${k}] u`).style.height=q*100+'%';document.querySelector(`.sq[data-k=${k}]`).style.setProperty('--p',q.toFixed(2))});document.querySelector('.sq[data-k=b]').classList.toggle('rdy',pw>=SHC(A)&&!A.proj);document.querySelector('.sq[data-k=c]').classList.toggle('rdy',pw>=150);document.querySelector('.sq[data-k=s]').classList.toggle('rdy',pw>=300)}
 const FONT='system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
 const SPN={mandr:['ЛАМПАДКА','РОЗМАХ'],toni:['ГІТАРА','ЛАПА'],saburo:['СЮРІКЕН','РИВОК'],rena:['ПОСТРІЛ','ВИРОК'],marcus:['ГВИНТІВКА','РИКОШЕТ'],cent:['ГАРМАТА','ТАРАН'],tsum:['УЛАМКИ','ТЕЛЕПОРТ'],kiri:["ПІР'Я",'ЛАПА'],lys:['ЧЕРГА','ГОЛОВОЮ'],sam:['СЕРП','БУРЯ'],scal:['ЛАЗЕР','ПЕРЕГРІВ'],vex:['ПІНГ','БРАНДМАУЕР']};
 let embers=[];for(let i=0;i<26;i++)embers.push([Math.random()*648,Math.random()*216,.2+Math.random()*.5,Math.random()*6]);
@@ -1520,7 +1549,7 @@ function mergeAnim(id,st){return new Promise(res=>{const o=document.createElemen
 async function flushMerges(){while(MERGEQ.length){const m=MERGEQ.shift();await mergeAnim(m.id,m.st)}}
 function addCopy(id,n){if(!owns(id)){addOwn(id);n--;if(n<=0)return}const q=prog(id);if(q.st>=5){ST.souls=(ST.souls||0)+n*3;save();return}q.sh+=n;while(q.st<5&&q.sh>=SHN[q.st]){q.sh-=SHN[q.st];q.st++;MERGEQ.push({id,st:q.st})}if(q.st>=5&&q.sh){ST.souls=(ST.souls||0)+q.sh*3;q.sh=0}setProg(id,q)}
 function synN(){ownInit();return SYN.filter(p=>owns(p[0])&&owns(p[1])).length}
-function fxPlayer(a){const p=prog(a.id);a.stm=1+(p.st-1)*.12;a.sup=a.stm;a.gold=!!p.gold&&p.skin!==0;const im=p.imp||[];const sy=1+.04*synN();a.hp*=sy;a.maxhp=a.hp;const iL=k=>{const x=im.find(o=>o.k===k);return x?x.l:0};a.gbx=iL('guard')?IMPV.guard[iL('guard')-1]:0;a.vamp=iL('vamp')?IMPV.vamp[iL('vamp')-1]:0;a.fesc=iL('esc')?IMPV.esc[iL('esc')-1]:0;a.pwB=iL('pw')?IMPV.pw[iL('pw')-1]:1}
+function fxPlayer(a){const p=prog(a.id);a.stm=1+(p.st-1)*.12;a.sup=a.stm;a.gold=!!p.gold&&p.skin!==0;const sy=1+.04*synN();a.hp*=sy;a.maxhp=a.hp;impApply(a)}
 function today(){return new Date().toDateString()}
 function dayInit(){const t=today();if(ST.qd!==t){ST.qd=t;const ks=shuffle(Object.keys(QPOOL)).slice(0,3);ST.q=ks.map(k=>({k,n:0,done:0}))}save()}
 function qAdd(k){dayInit();for(const q of ST.q)if(q.k===k&&!q.done){q.n++;if(q.n>=QPOOL[k][1]){q.done=1;ST.extra=(ST.extra||0)+1;ST.coins=(ST.coins||0)+100}}save();deckDot()}
@@ -1532,20 +1561,22 @@ function rollCard(force,src){ownInit();const rnd=Math.random()*100;
  const own=ST.own,non=ORDER.filter(x=>!own.includes(x)),nonB=non.filter(x=>!BOSSES.includes(x)),nonBoss=non.filter(x=>BOSSES.includes(x)),pick=a=>a[Math.random()*a.length|0];
  if(non.length&&(force==='new'||(force==null&&Math.random()<(NEWP[src]||.04)))){const bs=nonBoss.length&&(!nonB.length||Math.random()<.2);return{r:bs?3:2,t:'new',id:pick(bs?nonBoss:nonB)}}
  let r=force!=null&&force!=='new'?force:rnd<.5?3:rnd<3.5?2:rnd<33.5?1:0;
- if(r===3){const g=own.filter(x=>!prog(x).gold);if(g.length)return{r,t:'gold',id:pick(g)};return{r,t:'chips',n:40}}
- const iOk=(ST.city||0)>=5;
+ if(r===3){if((ST.city||0)>=5&&Math.random()<.35)return impCard(3);const g=own.filter(x=>!prog(x).gold);if(g.length)return{r,t:'gold',id:pick(g)};return{r,t:'chips',n:40}}
+ const iOk=(ST.city||0)>=5;impInit();
+ if(iOk&&force==null&&(ST.imPity||0)>=10){ST.imPity=-3;return impCard(1,1)}
  const chp=(a,b)=>({r,t:'chips',n:a+(Math.random()*(b-a+1)|0)});
- if(r===2){if(Math.random()<.2)return chp(20,25);if(iOk&&Math.random()<.3)return{r,t:'imp',imp:pick(Object.keys(IMPS)),l:Math.random()<.75?2:3};return{r,t:'copy',id:pick(own),n:3}}
- if(r===1){if(Math.random()<.2)return chp(8,12);if(iOk&&Math.random()<.45)return{r,t:'imp',imp:pick(Object.keys(IMPS)),l:Math.random()<.8?1:2};return{r,t:'copy',id:pick(own),n:2}}
- {const q=Math.random();return q<.2?chp(3,5):q<.6?{r,t:'coins',n:100+(Math.random()*4|0)*50}:{r,t:'copy',id:pick(own),n:1}}}
+ if(r===2){if(Math.random()<.2)return chp(20,25);if(iOk&&Math.random()<.35)return impCard(2);return{r,t:'copy',id:pick(own),n:3}}
+ if(r===1){if(Math.random()<.2)return chp(8,12);if(iOk&&Math.random()<.4)return impCard(1);return{r,t:'copy',id:pick(own),n:2}}
+ {const q=Math.random();if(iOk&&q>.88){const ic=impCard(0);if(ic)return ic}return q<.2?chp(3,5):q<.6?{r,t:'coins',n:100+(Math.random()*4|0)*50}:{r,t:'copy',id:pick(own),n:1}}}
 function rwp(i){return'background-position:'+(i*100/7).toFixed(3)+'% 0'}
-function cardHtml(c){const ri={sup:2,gold:7,coins:0,chips:1}[c.t]??(c.t==='imp'?IMPRI[c.imp]:null);if(c.id)return`<img src="a/tile_${c.id}.webp" alt=""${c.t==='gold'?' style="filter:sepia(1) saturate(2.5) brightness(1.1)"':''}>${ri!=null?'<i class="rwb" style="'+rwp(ri)+'"></i>':''}`;return`<i class="rwf" style="${rwp(ri)}"></i>`}
+function cardHtml(c){if(c.t==='imp')return`<i class="rwf" style="background:url(a/imp_ic.webp) ${(impIx(c.imp)*100/19).toFixed(3)}% 50%/2000% auto no-repeat"></i>`;const ri={sup:2,gold:7,coins:0,chips:1}[c.t];if(c.id)return`<img src="a/tile_${c.id}.webp" alt=""${c.t==='gold'?' style="filter:sepia(1) saturate(2.5) brightness(1.1)"':''}>${ri!=null?'<i class="rwb" style="'+rwp(ri)+'"></i>':''}`;return`<i class="rwf" style="${rwp(ri)}"></i>`}
 function cardTxt(c){const nm=c.id?CH[c.id].name:'';const img=c.id?`<img src="a/tile_${c.id}.webp" alt="">`:'';
- const txt=c.t==='new'?'НОВИЙ БОЄЦЬ!<br>'+nm:c.t==='copy'?nm+'<br>+'+c.n+' копі'+(c.n===1?'я':'ї'):c.t==='sup'?nm+'<br>+2 копії':c.t==='imp'?'ІМПЛАНТ<br>«'+IMPS[c.imp][0]+'» '+ROM[c.l||1]+'<br><small>'+IMPD[c.imp][(c.l||1)-1]+'</small>':c.t==='gold'?nm+'<br>ЗОЛОТИЙ СКІН':c.t==='coins'?'<div class="big"><i class="icc b"></i></div>+'+c.n+' монет':'<div class="big"><i class="icp b"></i></div>+'+c.n+' чіпів';
+ const txt=c.t==='new'?'НОВИЙ БОЄЦЬ!<br>'+nm:c.t==='copy'?nm+'<br>+'+c.n+' копі'+(c.n===1?'я':'ї'):c.t==='sup'?nm+'<br>+2 копії':c.t==='imp'?impCardTxt(c):c.t==='gold'?nm+'<br>ЗОЛОТИЙ СКІН':c.t==='coins'?'<div class="big"><i class="icc b"></i></div>+'+c.n+' монет':'<div class="big"><i class="icp b"></i></div>+'+c.n+' чіпів';
  return`<div class="rr">${RN[c.r]}</div>${img}<div>${txt}</div>`}
 function applyCard(c){ownInit();if(c.t==='new'){if(owns(c.id))addCopy(c.id,3);else addOwn(c.id)}else if(c.t==='copy')addCopy(c.id,c.n);else if(c.t==='coins')ST.coins=(ST.coins||0)+c.n;else if(c.t==='chips')ST.souls=(ST.souls||0)+c.n;
  else if(c.t==='sup')addCopy(c.id,2);
- else if(c.t==='imp'){ST.imps=ST.imps||[];ST.imps.push({k:c.imp,l:c.l||1})}
+ else if(c.t==='imp'){c.isNew=!impHas(c.imp);if(c.isNew)ST.imPity=0;impAdd(c.imp,c.n||1)}
+ if(c.t!=='imp'&&(ST.city||0)>=5)ST.imPity=(ST.imPity||0)+1;
  else if(c.t==='gold'){const q=prog(c.id);q.gold=1;setProg(c.id,q)}
  if(c.t==='new')ST.pity=0;save()}
 function pickCards(title,sub,picks,src,preset){return new Promise(res=>{ownInit();let pityF=null;if(src==='day'){ST.pity=(ST.pity||0)+1;if(ST.pity>=7)pityF='new'}
@@ -1563,38 +1594,96 @@ function DKI(i){return'<i class="dki" style="background-position:'+(i*100/6).toF
 function deck(view){ownInit();for(const x of ST.own)addCopy(x,0);if(MERGEQ.length)setTimeout(()=>flushMerges().then(()=>deck(view)),50);chipsUI();dayInit();deckDot();$('dkCoins').textContent=ST.coins||0;$('dkChips').textContent=ST.souls||0;const B=$('dkBody'),dA=dailyAvail(),ex=ST.extra||0,qd=ST.q.filter(q=>q.done).length,sn=synN();
  const back=view?'<div class="dkr" style="margin-top:8px"><button class="btn" id="dkHub">◀ ДО РОЗДІЛІВ</button></div>':'';let h='';
  if(!view){const T=(id,ic,ttl,sub,hot)=>`<div class="dkt${hot?' hot':''}" data-v="${id}"><div class="ic">${ic}</div><b>${ttl}</b><small>${sub}</small></div>`;
-  h=`<div class="dkg">${T('day',DKI(0),'КАРТКА ДНЯ',dA?'чекає на тебе!':'завтра нова',dA)}${T('bonus',DKI(1),'БОНУСНІ',ex?ex+' шт.':'немає',ex>0)}${T('quests',DKI(2),'ЗАВДАННЯ',qd+' / 3 виконано',false)}${(ST.city||0)>=5?T('shop',DKI(3),'МАГАЗИН','пакети й бійці',false):`<div class="dkt lockd"><div class="ic">${DKI(3)}</div><b>МАГАЗИН</b><small>з 5-го будинку</small></div>`}${T('coll',DKI(4),'КОЛЕКЦІЯ',ST.own.length+' / '+ORDER.length+' бійців',false)}${T('syn',DKI(5),'СИНЕРГІЇ','активно '+sn,false)}${T('info',DKI(6),'ЯК ЦЕ ПРАЦЮЄ','шанси і правила',false)}</div>`}
+  h=`<div class="dkg">${T('day',DKI(0),'КАРТКА ДНЯ',dA?'чекає на тебе!':'завтра нова',dA)}${T('bonus',DKI(1),'БОНУСНІ',ex?ex+' шт.':'немає',ex>0)}${T('quests',DKI(2),'ЗАВДАННЯ',qd+' / 3 виконано',false)}${(ST.city||0)>=5?T('shop',DKI(3),'МАГАЗИН','пакети й бійці',false):`<div class="dkt lockd"><div class="ic">${DKI(3)}</div><b>МАГАЗИН</b><small>з 5-го будинку</small></div>`}${(ST.city||0)>=5?T('imp',impIc('heart'),'ІМПЛАНТИ',IKEYS.filter(k=>ST.imc&&ST.imc[k]).length+' / 20',false):`<div class="dkt lockd"><div class="ic">${impIc('heart')}</div><b>ІМПЛАНТИ</b><small>з 5-го будинку</small></div>`}${T('coll',DKI(4),'КОЛЕКЦІЯ',ST.own.length+' / '+ORDER.length+' бійців',false)}${T('syn',DKI(5),'СИНЕРГІЇ','активно '+sn,false)}${T('info',DKI(6),'ЯК ЦЕ ПРАЦЮЄ','шанси і правила',false)}</div>`}
  else if(view==='day')h=`<div class="dks" style="text-align:center;padding:30px 10px"><div style="font-size:clamp(22px,5cqw,36px);font-weight:900;color:#ff2bd6;text-shadow:0 0 14px #ff2bd6">ЗАХОДЬ ЗАВТРА</div><div class="dkn">серія входів ${ST.streak||0} дн. · гарантований боєць через ${Math.max(0,7-(ST.pity||0))} дн.</div></div>`;
  else if(view==='bonus')h=`<div class="dks"><h3>БОНУСНІ КАРТКИ</h3>${ex?'<div class="dkr"><button class="btn" id="dkEx">ВІДКРИТИ ('+ex+')</button></div>':'<div>Їх дають завдання дня і бос-будинки на мапі.</div>'}</div>`;
  else if(view==='quests')h=`<div class="dks"><h3>ЗАВДАННЯ ДНЯ</h3>${ST.q.map(q=>`<div class="dkq${q.done?' ok':''}"><span><i class="qic" style="background-position:${Object.keys(QPOOL).indexOf(q.k)*25}% 0"></i>${QPOOL[q.k][0]}</span><i>${q.done?'✔':Math.min(q.n,QPOOL[q.k][1])+' / '+QPOOL[q.k][1]}</i></div>`).join('')}<div class="dkn">За кожне: бонусна картка + 100 <i class="icc"></i></div></div>`;
- else if(view==='shop')h=`<div class="dks"><h3>МАГАЗИН</h3><div class="dkg sm"><div class="dkt" id="dkPack"><div class="cb">?</div><b>ПАКЕТ</b><small>3 картки · ${PACKP} <i class="icc"></i></small></div>${ORDER.filter(x=>!owns(x)).map(x=>`<div class="dkt buy" data-id="${x}"><img src="a/tile_${x}.webp" alt="" style="filter:grayscale(.6) brightness(.6)"><b>${CH[x].name}</b><small>${BOSSES.includes(x)?120:60} <i class="icp"></i></small></div>`).join('')}</div></div>`;
- else if(view==='coll')h=`<div class="dks"><h3>КОЛЕКЦІЯ · тисни на бійця</h3><div class="dkf">${ORDER.map(x=>{const q=prog(x),o=owns(x),need=SHN[q.st]||1;return`<div class="fc s${q.st}${o?'':' lock'}${q.gold?' gold':''}" data-id="${x}"><img src="a/tile_${x}.webp" alt=""><div class="imp">${(q.imp||[]).map(x=>impIc(x.k,'imM')).join('')}</div><div class="n">${o?CH[x].name:'🔒 '+CH[x].name}</div><div class="sb">${'★'.repeat(q.st)}</div><div class="bar"><i style="width:${q.st>=5?100:Math.min(100,q.sh/need*100)}%"></i></div></div>`}).join('')}</div></div><div id="dkFx"></div>`;
+ else if(view==='shop')h=`<div class="dks"><h3>МАГАЗИН</h3><div class="dkg sm"><div class="dkt" id="dkPack"><div class="cb">?</div><b>ПАКЕТ</b><small>3 картки · ${PACKP} <i class="icc"></i></small></div>${ORDER.filter(x=>!owns(x)).map(x=>`<div class="dkt buy" data-id="${x}"><img src="a/tile_${x}.webp" alt="" style="filter:grayscale(.6) brightness(.6)"><b>${CH[x].name}</b><small>${BOSSES.includes(x)?120:60} <i class="icp"></i></small></div>`).join('')}</div></div>`+impShop();
+ else if(view==='imp')h=impView();
+ else if(view==='coll')h=`<div class="dks"><h3>КОЛЕКЦІЯ · тисни на бійця</h3><div class="dkf">${ORDER.map(x=>{const q=prog(x),o=owns(x),need=SHN[q.st]||1;return`<div class="fc s${q.st}${o?'':' lock'}${q.gold?' gold':''}" data-id="${x}"><img src="a/tile_${x}.webp" alt=""><div class="imp">${impEq(x).filter(Boolean).map(k=>impIc(k,'imM')).join('')}</div><div class="n">${o?CH[x].name:'🔒 '+CH[x].name}</div><div class="sb">${'★'.repeat(q.st)}</div><div class="bar"><i style="width:${q.st>=5?100:Math.min(100,q.sh/need*100)}%"></i></div></div>`}).join('')}</div></div><div id="dkFx"></div>`;
  else if(view==='syn')h=`<div class="dks"><h3>СИНЕРГІЇ · +4% здоров'я всім за кожну</h3><div class="dkg sm">${SYN.map(p=>{const on=owns(p[0])&&owns(p[1]);return`<div class="dkt syn${on?' hot':''}"><div class="pr"><img src="a/face_${p[0]}.webp" alt=""><img src="a/face_${p[1]}.webp" alt=""></div><b>${CH[p[0]].name}<br>${CH[p[1]].name}</b><small>${on?'✔ активна':'—'}</small></div>`}).join('')}</div></div>`;
- else if(view==='info')h=`<div class="dks"><h3>ЯК ЦЕ ПРАЦЮЄ</h3><div class="dkg sm">${[['#c06bff','НОВИЙ БОЄЦЬ','день 15% · бонус 8% · магазин 4%'],['#9aa0b4','ЗВИЧАЙНА','монети, копія або 3–5 чіпів'],['#4fa8ff','РІДКІСНА','імплант I–II, 2 копії або 8–12 чіпів'],['#c06bff','ЕПІЧНА','імплант II–III, 3 копії або 20–25 чіпів'],['#ffd84a','ЛЕГЕНДАРНА','золотий скін або 40 чіпів']].map(r=>`<div class="dkt" style="border-color:${r[0]}"><div class="cb" style="border-color:${r[0]};color:${r[0]}">★</div><b style="color:${r[0]}">${r[1]}</b><small>${r[2]}</small></div>`).join('')}</div><div class="dkn">Кожні 7 днів без нового бійця — гарантований боєць. Досвід → рівень бійця (до 5): відкриває спецприйом і суперудар та пришвидшує накопичення енергії (×0,5 на 1-му → ×1 на 5-му). Копії автоматично зливаються в зірки: основне зростання сили (+12% кожна); на 5 зірках зайві копії стають чіпами. Імпланти (з 5-го будинку) — спільні: став на будь-якого бійця за чіпи, 2 слоти; зняти можна, але імплант втрачає рівень. Монети — пакети й рівні. Чіпи (з 5-го будинку) — конкретний боєць та імпланти.</div></div>`;
+ else if(view==='info')h=`<div class="dks"><h3>ЯК ЦЕ ПРАЦЮЄ</h3><div class="dkg sm">${[['#c06bff','НОВИЙ БОЄЦЬ','день 15% · бонус 8% · магазин 4%'],['#9aa0b4','ЗВИЧАЙНА','монети, копія або 3–5 чіпів'],['#4fa8ff','РІДКІСНА','імплант (часто новий), 2 копії або 8–12 чіпів'],['#c06bff','ЕПІЧНА','3 копії імпланту, 3 копії бійця або 20–25 чіпів'],['#ffd84a','ЛЕГЕНДАРНА','легендарний імплант, золотий скін або 40 чіпів']].map(r=>`<div class="dkt" style="border-color:${r[0]}"><div class="cb" style="border-color:${r[0]};color:${r[0]}">★</div><b style="color:${r[0]}">${r[1]}</b><small>${r[2]}</small></div>`).join('')}</div><div class="dkn">Кожні 7 днів без нового бійця — гарантований боєць. Досвід → рівень бійця (до 5): відкриває спецприйом і суперудар та пришвидшує накопичення енергії (×0,5 на 1-му → ×1 на 5-му). Копії автоматично зливаються в зірки: основне зростання сили (+12% кожна); на 5 зірках зайві копії стають чіпами. Імпланти (з 5-го будинку): 20 штук у 4 сім'ях + легендарні. Слоти бійця: голова, торс, руки, ноги, ядро (з 20-го будинку); ставити й знімати безкоштовно. Копії імпланту зливаються в зірки (до ★5), 2 або 4 імпланти однієї сім'ї дають сетовий бонус, пари з різних сімей на ★★★ — синергії. Кожні 10 карток без нового імпланту — гарантований новий. Монети — пакети й рівні. Чіпи (з 5-го будинку) — конкретний боєць та імпланти.</div></div>`;
  B.innerHTML=h+back;showScr('deck');B.scrollTop=0;$('deck').scrollTop=0;
  B.querySelectorAll('.dkt[data-v]').forEach(e=>e.onclick=()=>{sfx('ui_tap',.8);if(e.dataset.v==='day'&&dailyAvail()){claimDaily();return}if(e.dataset.v==='bonus'&&(ST.extra||0)>0){claimExtra();return}deck(e.dataset.v)});if($('dkHub'))$('dkHub').onclick=()=>deck();
  if($('dkDay'))$('dkDay').onclick=()=>claimDaily();if($('dkEx'))$('dkEx').onclick=()=>claimExtra();
  if($('dkPack'))$('dkPack').onclick=async()=>{if(!(await buyPack())){sfx('ui_err',.7);$('dkPack').querySelector('small').textContent='БРАКУЄ МОНЕТ'}};
  B.querySelectorAll('.dkt.buy').forEach(e=>e.onclick=()=>{const id=e.dataset.id,c=BOSSES.includes(id)?120:60;if((ST.souls||0)<c){sfx('ui_err',.7);e.querySelector('small').textContent='БРАКУЄ ЧІПІВ';return}ST.souls-=c;addOwn(id);save();sfx('ui_ok',.9);deck('shop')});
- B.querySelectorAll('.fc').forEach(e=>e.onclick=()=>fighterPanel(e.dataset.id));$('dkBack').onclick=()=>view?deck():goTitle()}
+ B.querySelectorAll('.fc').forEach(e=>e.onclick=()=>fighterPanel(e.dataset.id));
+ B.querySelectorAll('.imCell').forEach(e=>e.onclick=()=>{sfx('ui_tap',.7);ST.imPk=ST.imPk===e.dataset.k?null:e.dataset.k;deck('imp')});if($('imBuy'))$('imBuy').onclick=()=>{const k=ST.imPk,pr=IMP2[k][1]===4?150:30;if((ST.souls||0)<pr){$('imBuy').textContent='БРАКУЄ ЧІПІВ';return sfx('ui_err',.7)}ST.souls-=pr;impAdd(k,1);sfx('ui_ok',.9);deck('imp')};
+ B.querySelectorAll('.imcap').forEach(e=>e.onclick=async()=>{if(e.classList.contains('lockd'))return sfx('ui_err',.6);if(!(await impBuyCap(e.dataset.f))){sfx('ui_err',.7);e.querySelector('small').textContent='БРАКУЄ ЧІПІВ'}});$('dkBack').onclick=()=>view?deck():goTitle()}
 
-const IMPC=[0,10,20,30];
-function impIc(k,cls){return`<i class="${cls||'imI'}" style="${rwp(IMPRI[k])}"></i>`}
-function implUI(id,el,redraw){const q=prog(id),im=q.imp||[],inv=ST.imps||[];let sel=null;
- const draw=()=>{el.innerHTML=`<h3>ІМПЛАНТИ <small>${inv.length?'на складі: '+inv.length:'склад порожній'}</small></h3><div class="imS">${[0,1].map(i=>{const x=im[i];return x?`<div class="imSl on${sel===i?' ask':''}" data-i="${i}">${impIc(x.k)}<div><b>${IMPS[x.k][0]} ${ROM[x.l]}</b><small>${sel===i?(x.l>1?'ЗНЯТИ? стане '+IMPS[x.k][0]+' '+ROM[x.l-1]:'ЗНЯТИ? імплант I зруйнується'):IMPD[x.k][x.l-1]}</small></div></div>`:`<div class="imSl${sel===i?' ask':''}" data-i="${i}"><i class="imI em">+</i><div><b>ПОРОЖНІЙ СЛОТ</b><small>${inv.length?'тисни, щоб поставити':'імпланти випадають у картках'}</small></div></div>`}).join('')}</div>${sel!=null&&!im[sel]&&inv.length?`<div class="imInv">${inv.map((x,j)=>({x,j})).sort((a,b)=>b.x.l-a.x.l).map(({x,j})=>{const dup=im.some(o=>o.k===x.k);return`<div class="imIt${dup?' no':''}" data-j="${j}">${impIc(x.k)}<span><b>${IMPS[x.k][0]} ${ROM[x.l]}</b><small>${dup?'вже стоїть':IMPD[x.k][x.l-1]}</small></span><em>${IMPC[x.l]} <i class="icp"></i></em></div>`}).join('')}</div>`:''}`;
-  el.querySelectorAll('.imSl').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;sfx('ui_tap',.7);
-   if(im[i]&&sel===i){const x=im.splice(i,1)[0];if(x.l>1)inv.push({k:x.k,l:x.l-1});ST.imps=inv;q.imp=im;setProg(id,q);sfx('ui_err',.6);sel=null;redraw&&redraw();return draw()}
-   sel=sel===i?null:i;draw()});
-  el.querySelectorAll('.imIt').forEach(b=>b.onclick=()=>{const j=+b.dataset.j,x=inv[j];if(b.classList.contains('no'))return sfx('ui_err',.6);
-   if((ST.souls||0)<IMPC[x.l]){b.querySelector('em').textContent='БРАКУЄ ЧІПІВ';return sfx('ui_err',.7)}
-   ST.souls-=IMPC[x.l];inv.splice(j,1);ST.imps=inv;im.push(x);q.imp=im;setProg(id,q);sfx('ui_ok',.9);sel=null;document.querySelectorAll('.mkd .cs,#souls').forEach(e=>e.textContent=ST.souls||0);redraw&&redraw();draw()})};
+const IFAM=[['КУЗНЯ','#4fa8ff'],['КРОВ','#ff3a4a'],['СТРУМ','#ffd84a'],['ПРИВИД','#3ff0ff'],['ЯДРО','#ffb43a']],ISLOT=['ГОЛОВА','ТОРС','РУКИ','НОГИ','ЯДРО'],STM=[0,1,1.25,1.5,1.8,2.2],IMSH=[0,2,3,5,8],IPc=v=>Math.round(v*100)+'%';
+const IMP2={bast:['БАСТІОН',0,0,.15,v=>'−'+IPc(v)+' шкоди від пострілів'],guard:['КРИЦЯ',0,1,.45,v=>'+'+IPc(v)+' міцності блоку'],anvil:['КОВАДЛО',0,2,.3,v=>'удар у блок ламає його на +'+IPc(v)],anchor:['ЯКІР',0,3,.25,v=>'−'+IPc(v)+' відльоту від ударів'],
+ hunt:['МИСЛИВЕЦЬ',1,0,.2,v=>'+'+IPc(v)+' шкоди, коли в суперника менше 30% ♥'],vamp:['ВАМПІР',1,1,.05,v=>IPc(v)+' завданої шкоди → ♥'],fang:['ІКЛО',1,2,.012,v=>'удар серії: кровотеча '+(v*100).toFixed(1)+'% ♥/с, 3 с'],adren:['АДРЕНАЛІН',1,3,.1,v=>'після удару по тобі +'+IPc(v)+' швидкості, 2 с'],
+ rozr:['РОЗРЯД',2,0,30,v=>'ідеальний блок: +'+Math.round(v)+' енергії'],pw:['БАТАРЕЯ',2,1,.15,v=>'+'+IPc(v)+' накопичення енергії'],tesla:['ТЕСЛА',2,2,10,v=>'постріл дешевший на '+Math.round(v)+' енергії'],dyn:['ДИНАМО',2,3,.1,v=>'ходьба заряджає енергію (+'+IPc(v*6)+')'],
+ mara:['МАРА',3,0,.08,v=>IPc(v)+' шанс ухилитись від пострілу'],zmiy:['ЗМІЙ',3,1,.2,v=>'раз за раунд вислизає з кидка, потім +'+IPc(v)+' швидкості'],tin:['ТІНЬ',3,2,.1,v=>'+'+IPc(v)+' шкоди ударів серії (з 3-го)'],esc:['ПРУЖИНИ',3,3,.2,v=>'відскок з комбо: −'+IPc(v)+' перезарядки'],
+ heart:['СЕРЦЕ ОРДЕНУ',4,4,.2,v=>'раз за бій при 0 ♥ встає з '+IPc(v)+' ♥'],tysha:['ЯДРО ТИШІ',4,4,.12,v=>'енергія суперника росте на '+IPc(v)+' повільніше'],fenix:['ФЕНІКС',4,4,.08,v=>'кожен виграний раунд +'+IPc(v)+' шкоди до кінця бою'],sing:['СИНГУЛЯРНІСТЬ',4,4,.2,v=>'фірмове комбо +'+IPc(v)+' шкоди']};
+const IKEYS=Object.keys(IMP2),ILEG=IKEYS.filter(k=>IMP2[k][1]===4),INRM=IKEYS.filter(k=>IMP2[k][1]<4);
+const ISET=[['+10% ♥','ідеальний блок дає щит −50% шкоди на 2 с'],['+5% шкоди','удари по суперникові з <25% ♥ лікують 3% ♥'],['старт раунду +50 енергії','після супера повертається 75 енергії'],['+10% швидкості руху','після ухилу або ідеального блоку наступний удар ×1,5']];
+const ICROSS=[[['vamp','tesla'],'elkrov','ЕЛЕКТРОКРОВ','постріли лікують удвічі більше'],[['guard','esc'],'prbr','ПРУЖИННА БРОНЯ','ідеальний блок збиває суперника з ніг'],[['fang','mara'],'tnizh','ТІНЬОВИЙ НІЖ','ухил накладає кровотечу'],[['rozr','bast'],'grom','ГРОМОВІДВІД','постріл по тобі дає +30 енергії'],[['anchor','dyn'],'mah','МАХОВИК','влучна підсічка дає +20 енергії'],[['hunt','tin'],'strata','СТРАТА','по суперникові з <10% ♥ удари не блокуються']];
+function impInit(){ST.imc=ST.imc||{};if(ST.imV)return;ST.imV=1;const giv=(k,l)=>{if(!IMP2[k])k=k==='hp'?'guard':null;if(!k)return;const c=ST.imc[k];if(!c)ST.imc[k]={st:Math.min(5,l||1),sh:0};else{c.st=Math.min(5,Math.max(c.st,l||1));c.sh++}};
+ for(const x of ST.imps||[])giv(x.k,x.l);if(ST.prog)for(const id in ST.prog){const q=ST.prog[id];if(q.imp&&q.imp.length){q.eq=q.eq||[null,null,null,null,null];for(const x0 of q.imp){const x=typeof x0==='string'?{k:x0==='hp'?'guard':x0,l:2}:x0;if(!IMP2[x.k])continue;giv(x.k,x.l);q.eq[IMP2[x.k][2]]=x.k}delete q.imp}}delete ST.imps;save()}
+function impHas(k){impInit();return!!ST.imc[k]}
+function impSt(k){return ST.imc&&ST.imc[k]?ST.imc[k].st:0}
+function impV(k){return IMP2[k][3]*STM[impSt(k)]}
+let IMFXQ=[],IMFXB=0;
+function impAdd(k,n){impInit();let c=ST.imc[k];if(!c){c=ST.imc[k]={st:1,sh:0};n--}if(n<=0){save();return}if(c.st>=5){ST.souls=(ST.souls||0)+n*2;save();return}c.sh+=n;while(c.st<5&&c.sh>=IMSH[c.st]){c.sh-=IMSH[c.st];c.st++;IMFXQ.push(k)}if(c.st>=5&&c.sh){ST.souls=(ST.souls||0)+c.sh*2;c.sh=0}save();impFx()}
+function impFx(){if(IMFXB||!IMFXQ.length)return;IMFXB=1;const k=IMFXQ.shift(),o=document.createElement('div');o.id='imFxO';o.innerHTML=`${impBox(k,'--z:120px')}<i class="fx"></i><b>${IMP2[k][0]} ${'★'.repeat(impSt(k))}</b>`;document.body.appendChild(o);try{sfx('superon',.6)}catch(e){}setTimeout(()=>{o.remove();IMFXB=0;impFx()},1500)}
+function impIx(k){return IKEYS.indexOf(k)}
+function impIc(k,cls){return`<i class="${cls||'imI'}" style="background-position:${(impIx(k)*100/19).toFixed(3)}% 0"></i>`}
+function impBox(k,sty){const s=impSt(k);return`<span class="imB${s?'':' lk'}" style="${sty||''}"><i class="fr" style="background-position:${(Math.max(0,s-1)*25)}% 0"></i><i class="ic" style="background-position:${(impIx(k)*100/19).toFixed(3)}% 0"></i>${s?`<i class="st">${'★'.repeat(s)}</i>`:''}</span>`}
+function impEq(id){impInit();const q=prog(id);return[0,1,2,3,4].map(i=>{const k=(q.eq||[])[i];return k&&IMP2[k]&&ST.imc[k]&&(i<4||(ST.city||0)>=20)?k:null})}
+function impStat(id){const eq=impEq(id).filter(Boolean),V={},cnt=[0,0,0,0];for(const k of eq){V[k]=impV(k);if(IMP2[k][1]<4)cnt[IMP2[k][1]]++}
+ return{V,eq,sets:cnt.map(n=>n>=4?4:n>=2?2:0),cnt,cross:ICROSS.filter(c=>c[0].every(k=>V[k]!=null&&impSt(k)>=3))}}
+function impApply(a){const{V,sets,cross}=impStat(a.id),v=k=>V[k]||0;
+ a.gbx=v('guard')?46*(1+v('guard')):0;a.vamp=v('vamp');a.fesc=v('esc')?Math.round(70*(1-v('esc'))):0;a.pwB=1+v('pw');a.bast=v('bast');a.anvil=v('anvil');a.kb=1-v('anchor');a.hunt=v('hunt');a.fang=v('fang');a.adren=v('adren');a.rozr=v('rozr');a.shc=v('tesla')?Math.round(70-v('tesla')):0;a.dyn=v('dyn');a.dodge=v('mara');a.zmiy=v('zmiy');a.tin=v('tin');
+ a.rev=v('heart');a.tysha=v('tysha');a.fenix=v('fenix');a.sigM=v('sing')?2.3*(1+v('sing')):0;
+ if(sets[0]){a.hp*=1.1;a.maxhp=a.hp}a.dmgB=sets[1]?.05:0;a.pwSt=sets[2]?50:0;a.spdB=sets[3]?.1:0;a.shield4=sets[0]===4;a.bheal=sets[1]===4;a.supRet=sets[2]===4?75:0;a.emp4=sets[3]===4;for(const c of cross)a['x_'+c[1]]=1}
+function impPost(a,b){if(a.tysha)b.erg*=1-a.tysha}
+function impRound(f){f.pw+=f.pwSt||0;f.escU=0;f.bleed=0;f.shT=0;f.empw=0;f.adrT=0}
+function impBl(s,t){t.bleed=180;t.bleedR=(s.fang||.012)*t.maxhp/60}
+function impTick(f){const on=game.round&&game.round.phase==='fight';if(f.bleed>0){f.bleed--;if(on&&f.hp>1)f.hp=Math.max(1,f.hp-f.bleedR);if(f.bleed%24===0)fx.push({k:'spark',x:f.x+(Math.random()-.5)*20,y:f.y-40-Math.random()*30,t:0})}
+ if(f.shT>0)f.shT--;if(f.adrT>0)f.adrT--;f.spdM=(1+(f.spdB||0))*(f.adrT>0?1+(f.adren||0):1);if(f.dyn&&on&&f.st==='walk'&&f.pw<300)f.pw=Math.min(300,f.pw+f.dyn*(f.erg||1))}
+function impDm(a,d,type,o){let m=1+(a.dmgB||0)+(a.fenix?a.fenix*(a.wins||0):0);if(a.hunt&&d.hp<d.maxhp*.3)m+=a.hunt;if(a.tin&&(a.combo||0)>=2)m+=a.tin;if(a.empw){a.empw=0;m*=1.5;flashTxt(a,'×1,5!')}
+ if(o.proj){m*=1-(d.bast||0);if(d.x_grom)d.pw=Math.min(300,d.pw+30)}if(d.shT>0)m*=.5;if(a.fang&&(a.combo||0)>=2)impBl(a,d);if(a.x_mah&&type==='low')a.pw=Math.min(300,a.pw+20);if(d.adren)d.adrT=120;return m}
+function impPB(d,a){if(d.rozr)d.pw=Math.min(300,d.pw+d.rozr);if(d.shield4){d.shT=120;flashTxt(d,'ЩИТ!')}if(d.emp4)d.empw=1}
+function impDodge(a,d,o){if(!o.proj||!d.dodge||Math.random()>=d.dodge)return false;flashTxt(d,'УХИЛ!');sfx('whoosh',.6);if(d.emp4)d.empw=1;if(d.x_tnizh)impBl(d,a);return true}
+function impEsc(o){if(!o.zmiy||o.escU)return false;o.escU=1;o.inv=20;o.adrT=Math.max(o.adrT||0,90);if(!o.adren)o.adren=o.zmiy;flashTxt(o,'ВИСЛИЗНУВ!');sfx('whoosh',.8);if(o.emp4)o.empw=1;return true}
+function impRev(d){if(!d.rev||d.revU||game.round.over)return false;d.revU=1;d.hp=d.maxhp*d.rev;d.st='down';d.t=0;d.atk=null;d.vy=-4;flashTxt(d,'СЕРЦЕ ОРДЕНУ!');sfx('superon',.9);fx.push({k:'boom',x:d.x,y:d.y-50,t:0,s:1.3});return true}
+function SHC(f){return f.shc||70}
+function impCard(r,forceNew){impInit();const pool=r>=3?ILEG:INRM,nw=pool.filter(k=>!ST.imc[k]),own=pool.filter(k=>ST.imc[k]),pk=a=>a[Math.random()*a.length|0];
+ if(r===0){if(!own.length)return null;return{r,t:'imp',imp:pk(own),n:1}}
+ if(r===1){const k=(forceNew||Math.random()<.5)&&nw.length?pk(nw):pk(pool);return{r,t:'imp',imp:k,n:1}}
+ if(r===2)return{r,t:'imp',imp:pk(pool),n:3};return{r,t:'imp',imp:pk(pool),n:1}}
+function impCardTxt(c){const k=c.imp;return'ІМПЛАНТ<br>«'+IMP2[k][0]+'»<br><small>'+(c.isNew?'НОВИЙ · ':'+'+c.n+' копі'+(c.n===1?'я':'ї')+' · ')+IFAM[IMP2[k][1]][0]+'</small>'}
+function implUI(id,el,redraw){impInit();let sel=null;const core=(ST.city||0)>=20;
+ const draw=()=>{const q=prog(id);q.eq=q.eq||[null,null,null,null,null];const eq=impEq(id),S=impStat(id),own=IKEYS.filter(k=>ST.imc[k]);
+  const bon=[...S.sets.map((s,i)=>s?`<span style="color:${IFAM[i][1]}">${IFAM[i][0]} ${s}: ${s===4?ISET[i][0]+' · '+ISET[i][1]:ISET[i][0]}</span>`:'').filter(Boolean),...S.cross.map(c=>`<span style="color:#ffd84a">${c[2]}: ${c[3]}</span>`)];
+  el.innerHTML=`<h3>ІМПЛАНТИ <small>${own.length} / 20 зібрано</small></h3><div class="imS5">${[0,1,2,3,4].map(i=>{const k=eq[i],lock=i===4&&!core;return`<div class="imSl5${sel===i?' ask':''}${lock?' lockd':''}" data-i="${i}">${k?impBox(k):'<span class="imB em"><i class="fr"></i><b>+</b></span>'}<small>${lock?'з 20 буд.':ISLOT[i]}</small></div>`}).join('')}</div>
+  ${sel!=null?`<div class="imInv">${eq[sel]?`<div class="imIt off" data-k="">✕ <span><b>ЗНЯТИ ${IMP2[eq[sel]][0]}</b></span></div>`:''}${IKEYS.filter(k=>IMP2[k][2]===sel).map(k=>{const h=!!ST.imc[k];return`<div class="imIt${h?'':' no'}${eq[sel]===k?' imCur':''}" data-k="${k}">${impBox(k,'--z:40px')}<span><b style="color:${IFAM[IMP2[k][1]][1]}">${IMP2[k][0]}</b><small>${h?IMP2[k][4](impV(k)):'ще не знайдено'}</small></span></div>`}).join('')}</div>`:''}
+  <div class="imBon">${bon.length?bon.join('<br>'):'Збери 2 або 4 імпланти однієї сім\'ї для бонусу. Пари з різних сімей (★★★) дають синергії.'}</div>`;
+  el.querySelectorAll('.imSl5').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(b.classList.contains('lockd'))return sfx('ui_err',.6);sfx('ui_tap',.7);sel=sel===i?null:i;draw()});
+  el.querySelectorAll('.imIt').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(b.classList.contains('no'))return sfx('ui_err',.6);const q=prog(id);q.eq=q.eq||[null,null,null,null,null];q.eq[sel]=k||null;setProg(id,q);sfx(k?'ui_ok':'ui_err',.8);sel=null;redraw&&redraw();draw()})};
  draw()}
-function fighterPanel(id){const q=prog(id),o=owns(id),su=q.su||0,sc=800*(su+1),im=q.imp||[];const P=$('dkFx');
+function impView(){impInit();const pk=ST.imPk||null;
+ const rows=[0,1,2,3,4].map(f=>`<div class="imRow"><h4 style="color:${IFAM[f][1]}">${IFAM[f][0]}</h4>${IKEYS.filter(k=>IMP2[k][1]===f).map(k=>{const c=ST.imc[k],need=c?IMSH[c.st]:0;return`<div class="imCell${pk===k?' sel':''}" data-k="${k}">${impBox(k)}<small>${c?IMP2[k][0]:'???'}</small><span class="imBar"><i style="width:${!c?0:c.st>=5?100:Math.min(100,c.sh/need*100)}%"></i></span></div>`}).join('')}</div>`).join('');
+ let det='';if(pk){const c=ST.imc[pk],v=STM[c?c.st:1],nx=c&&c.st<5?IMP2[pk][4](IMP2[pk][3]*STM[c.st+1]):'',pr=IMP2[pk][1]===4?150:30;
+  det=`<div class="imDet" style="border-color:${IFAM[IMP2[pk][1]][1]}">${impBox(pk,'--z:64px')}<div><b style="color:${IFAM[IMP2[pk][1]][1]}">${IMP2[pk][0]}</b> <small>${IFAM[IMP2[pk][1]][0]} · ${ISLOT[IMP2[pk][2]]}</small><br>${IMP2[pk][4](IMP2[pk][3]*v)}${nx?'<br><small>наступна зірка: '+nx+'</small>':''}<br><small>${!c?'ще не знайдено':c.st>=5?'МАКСИМУМ · зайві копії → 2 ◆':'копії '+c.sh+' / '+IMSH[c.st]+' до ★'+(c.st+1)}</small></div>${(ST.city||0)>=5&&!(c&&c.st>=5)?`<button class="btn" id="imBuy">${c?'КОПІЯ':'КУПИТИ'} ${pr} <i class="icp"></i></button>`:''}</div>`}
+ const sy=`<h3>СИНЕРГІЇ</h3><div class="imSyL">${ISET.map((s,i)=>`<div class="imSy"><i class="imSyI" style="background-position:${i*100/9}% 0"></i><span><b style="color:${IFAM[i][1]}">${IFAM[i][0]}</b><small>2 шт.: ${s[0]}<br>4 шт.: ${s[1]}</small></span></div>`).join('')}${ICROSS.map((c,i)=>{const on=c[0].every(k=>impSt(k)>=3);return`<div class="imSy${on?' on':''}"><i class="imSyI" style="background-position:${(i+4)*100/9}% 0"></i><span><b>${c[2]}</b><small>${IMP2[c[0][0]][0]} + ${IMP2[c[0][1]][0]} (★★★): ${c[3]}</small></span></div>`}).join('')}</div>`;
+ return`<div class="dks imV"><h3>ІМПЛАНТИ <small>ставити на бійця — у колекції</small></h3>${rows}${det}</div><div class="dks">${sy}</div>`}
+function impShop(){const lg=(ST.city||0)>=20;return`<div class="dks imShop"><h3>ІМПЛАНТИ · ріпердок</h3><div class="dkg sm">${[0,1,2,3].map(f=>`<div class="dkt imcap" data-f="${f}"><i class="imCap" style="background-position:${f*25}% 0"></i><b style="color:${IFAM[f][1]}">${IFAM[f][0]}</b><small>капсула · 15 <i class="icp"></i></small></div>`).join('')}<div class="dkt imcap" data-f="s"><i class="imCap" style="background-position:0 0;filter:hue-rotate(140deg)"></i><b>НАБІР ХІРУРГА</b><small>5 капсул · 60 <i class="icp"></i></small></div><div class="dkt imcap${lg?'':' lockd'}" data-f="4"><i class="imCap" style="background-position:100% 0"></i><b style="color:#ffb43a">ЛЕГЕНДАРНИЙ</b><small>${lg?'150 <i class="icp"></i>':'з 20-го будинку'}</small></div></div></div>`}
+window.__IM={deck:v=>deck(v),fp:id=>fighterPanel(id),add:(k,n)=>impAdd(k,n),ST:()=>ST};
+async function impBuyCap(f){impInit();const cost=f==='s'?60:f==4?150:15;if((ST.souls||0)<cost)return false;ST.souls-=cost;save();const pk=a=>a[Math.random()*a.length|0];
+ const one=fam=>{const pool=IKEYS.filter(k=>IMP2[k][1]===fam);return{r:fam===4?3:1,t:'imp',imp:pk(pool),n:1}};
+ const cards=f==='s'?[0,1,2,3,4].map(()=>one(Math.random()*4|0)):[one(+f)];
+ await pickCards(f==='s'?'НАБІР ХІРУРГА':'КАПСУЛА',cards.length>1?'Відкрий усі 5 капсул':'Відкрий капсулу',cards.length,'shop',cards);deck('shop');return true}
+
+function fighterPanel(id){const q=prog(id),o=owns(id),su=q.su||0,sc=800*(su+1),im=impEq(id);const P=$('dkFx');
  P.innerHTML=`<div class="dks" style="border-color:${CH[id].col}"><h3 style="color:${CH[id].col}">${CH[id].name} ${o?'':'· ЗАКРИТИЙ'}</h3>${o?`<div style="font-size:12px;line-height:1.6">Зірки: ${'★'.repeat(q.st)} · копії ${q.st>=5?'МАКС.':q.sh+' / '+SHN[q.st]} <i style="opacity:.7">(зірки — +12% сили кожна)</i><br>Прийоми: ${['','постріл','постріл + спецприйом','постріл + спецприйом + суперудар'][plMv(id)]} <i style="opacity:.7">(спецприйом — з 3 рівня, суперудар — з 5)</i>${q.gold?'<br>Золотий скін: '+(q.skin===0?'вимкнено':'увімкнено'):''}</div>
  <div class="dkr" style="margin-top:6px"><div class="fpAuto">${q.st>=5?'МАКСИМУМ ЗІРОК · зайві копії → чіпи':'Копії зливаються самі: ще '+(SHN[q.st]-q.sh)+' до зірки '+(q.st+1)}</div>${q.gold?'<button class="btn" id="fpGd">СКІН ВКЛ/ВИКЛ</button>':''}</div><div class="imP" id="fpImp"></div>`:'<div style="font-size:12px">Відкривається карткою (епічна/легендарна) або в магазині за чіпи.</div>'}</div>`;
  P.scrollIntoView({behavior:'smooth',block:'nearest'});if(!o)return;const no=(b,t)=>{b.textContent=t;sfx('ui_err',.7)};
 
- implUI(id,$('fpImp'),()=>{const f=document.querySelector('.dkf .fc[data-id="'+id+'"] .imp');if(f)f.innerHTML=(prog(id).imp||[]).map(x=>impIc(x.k,'imM')).join('')});
+ implUI(id,$('fpImp'),()=>{const f=document.querySelector('.dkf .fc[data-id="'+id+'"] .imp');if(f)f.innerHTML=impEq(id).filter(Boolean).map(k=>impIc(k,'imM')).join('')});
  if($('fpGd'))$('fpGd').onclick=()=>{const r=prog(id);r.skin=r.skin===0?1:0;setProg(id,r);deck('coll');fighterPanel(id)};}
 setTimeout(()=>{try{ownInit();dayInit();deckDot()}catch(e){}},300);
 
