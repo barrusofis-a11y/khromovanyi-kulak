@@ -116,6 +116,7 @@ body.fight #tools{top:max(4px,env(safe-area-inset-top));bottom:auto;right:auto;l
 .mc.dia{--tc:#7fe6ff;--tc2:#1d5b7a}.mc.mc.s1{--tc:#9aa0b4;--tc2:#3a3f4a}.mc.mc.s2{--tc:#6dff8a;--tc2:#1d5a2a}.mc.mc.s3{--tc:#4fa8ff;--tc2:#173a6a}.mc.mc.s4{--tc:#c06bff;--tc2:#3e1a6a}.mc.mc.s5{--tc:#ffd84a;--tc2:#6a5210}.dkf .fc.s1{border-color:#9aa0b4}.dkf .fc.s2{border-color:#6dff8a}.dkf .fc.s3{border-color:#4fa8ff}.dkf .fc.s4{border-color:#c06bff}.dkf .fc.s5{border-color:#ffd84a}
 .mc.p1{opacity:.4}
 .bb{flex:none;display:flex;gap:8px;justify-content:flex-end;padding-top:4px}
+.ib[id$="Back"]{width:clamp(70px,22cqh,104px);font-size:18px;letter-spacing:2px}
 .ib2{border:2px solid #c9a227;border-radius:6px;background:linear-gradient(#4a0c14,#22050a);color:#ffe2a0;font:800 clamp(9px,2.8cqh,13px) ui-monospace,monospace;letter-spacing:1px;padding:5px 12px;cursor:pointer}
 /* detail */
 .dbody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:1.5cqw;align-items:stretch;padding-top:1cqh}
@@ -200,7 +201,7 @@ body.fight #mu,body.fight #fs{display:none}
 <div id="root">
 <div id="wrap"><canvas id="c" width="384" height="216"></canvas></div>
 
-<div id="studio" class="scr on"><video id="stV" autoplay muted playsinline preload="auto" poster="a/studio_logo.webp"><source src="a/studio.webm" type="video/webm"><source src="a/studio.mp4" type="video/mp4"></video></div><div id="title" class="scr alt"><div class="tall"></div><div class="ver">v11.3.6</div><img class="logo" src="a/logo.webp" alt="Хромований кулак Ю-Лія"><div class="menu">
+<div id="studio" class="scr on"><video id="stV" autoplay muted playsinline preload="auto" poster="a/studio_logo.webp"><source src="a/studio.webm" type="video/webm"><source src="a/studio.mp4" type="video/mp4"></video></div><div id="title" class="scr alt"><div class="tall"></div><div class="ver">v11.3.7</div><img class="logo" src="a/logo.webp" alt="Хромований кулак Ю-Лія"><div class="menu">
  <button class="btn" data-go="arcade"><i class="mic" style="background-position:0.000% 0"></i>БИТВА</button>
  <button class="btn" data-go="deck" id="deckB"><i class="mic" style="background-position:16.667% 0"></i>КАРТКИ</button>
  <button class="btn" data-go="recs"><i class="mic" style="background-position:33.333% 0"></i>РЕКОРДИ</button>
@@ -1829,5 +1830,5 @@ window.__GP=GP;window.__CHT=cardHtml;window.__IMG=()=>IMG;window.__SCV=()=>SC;wi
 setTimeout(()=>{if(loaded<need){}},0);
 })();
 </script>
-<script>(()=>{const t=document.getElementById('title');t.classList.add('alt');const v=t.querySelector('.tbg');if(v){v.removeAttribute('autoplay');try{v.pause()}catch(e){}v.preload='none'}})()</script><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));(()=>{const CV="11.3.6";const chk=()=>fetch("./?vc="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/v11\.\d+\.\d+/);let busy=0;try{const g=window.__G&&__G();busy=!!(g&&g.F&&!document.querySelector(".scr.on"))}catch(e){}if(m&&m[0]!=="v"+CV&&!busy&&!sessionStorage.getItem("upd_"+m[0])){sessionStorage.setItem("upd_"+m[0],1);location.reload()}}).catch(()=>{});addEventListener("load",()=>setTimeout(chk,1500));document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})})()</script></body>
+<script>(()=>{const t=document.getElementById('title');t.classList.add('alt');const v=t.querySelector('.tbg');if(v){v.removeAttribute('autoplay');try{v.pause()}catch(e){}v.preload='none'}})()</script><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));(()=>{const CV="11.3.7";const chk=()=>fetch("./?vc="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/v11\.\d+\.\d+/);let busy=0;try{const g=window.__G&&__G();busy=!!(g&&g.F&&!document.querySelector(".scr.on"))}catch(e){}if(m&&m[0]!=="v"+CV&&!busy&&!sessionStorage.getItem("upd_"+m[0])){sessionStorage.setItem("upd_"+m[0],1);location.reload()}}).catch(()=>{});addEventListener("load",()=>setTimeout(chk,1500));document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})})()</script></body>
 </html>
