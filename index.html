@@ -201,7 +201,7 @@ body.fight #mu,body.fight #fs{display:none}
 <div id="root">
 <div id="wrap"><canvas id="c" width="384" height="216"></canvas></div>
 
-<div id="studio" class="scr on"><video id="stV" autoplay muted playsinline preload="auto" poster="a/studio_logo.webp"><source src="a/studio.webm" type="video/webm"><source src="a/studio.mp4" type="video/mp4"></video></div><div id="title" class="scr alt"><div class="tall"></div><div class="ver">v11.4.3</div><img class="logo" src="a/logo.webp" alt="Хромований кулак Ю-Лія"><div class="menu">
+<div id="studio" class="scr on"><video id="stV" autoplay muted playsinline preload="auto" poster="a/studio_logo.webp"><source src="a/studio.webm" type="video/webm"><source src="a/studio.mp4" type="video/mp4"></video></div><div id="title" class="scr alt"><div class="tall"></div><div class="ver">v11.4.4</div><img class="logo" src="a/logo.webp" alt="Хромований кулак Ю-Лія"><div class="menu">
  <button class="btn" data-go="arcade"><i class="mic" style="background-position:0.000% 0"></i>БИТВА</button>
  <button class="btn" data-go="deck" id="deckB"><i class="mic" style="background-position:16.667% 0"></i>КАРТКИ</button>
  <button class="btn" data-go="recs"><i class="mic" style="background-position:33.333% 0"></i>РЕКОРДИ</button>
@@ -1643,6 +1643,20 @@ function oiPose(f,rot,y){
  return{rot,y}}
 function oiOver(){oiFanDraw();oiFxDraw();for(const q of game.F){if(q.id==='oiran'&&q.st==='ko'&&q.oiSn&&frame-q.oiSn<30){const k=frame-q.oiSn;oiStr(q.x,-40-k*2,q.y-110-k*3,k<10?6:7,1-k/30)}}if(!(game.oiFl>0))return;game.oiFl--;if((game.oiFl>>1)%2){ctx.save();ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(camX-80,-80,W+160,H+200);ctx.restore()}if(game.oiFl%5===0)oiFx(6,camX+W*Math.random(),40+Math.random()*120,{L:6,s:.5})}
 
+/* Ляльковий театр: ляльки в залі зненацька повертають голову й світять очима */
+const DOLLS=[[1287,331],[1316,327],[1410,330],[1581,331],[1928,332],[1960,328],[2224,329]];
+function dollHeads(){const im=IMG.st_doll_a;if(!im||!im.complete||!im.naturalWidth)return;const sc=H/im.naturalHeight,tw=Math.round(H*im.naturalWidth/im.naturalHeight),off=camX*.25+(WW-W)/2*.75+((.12*frame)%(2*tw));
+ const vis=[];for(const[di,d]of DOLLS.entries())for(let i=Math.floor((off-W)/tw);i<=Math.ceil((off+2*W)/tw);i++){const x=i*tw-off+d[0]*sc;{const z=(camZ||1)*ZB,h=W/(2*z);if(x>W/2-h+8&&x<W/2+h-8)vis.push(di)}}
+ let E=game.dollE;const ko=game.F&&game.F.some(f=>f.st==='ko');
+ if(!E&&vis.length&&(Math.random()<1/420||(ko&&!game.dollK))){if(ko)game.dollK=1;E=game.dollE={all:ko,d:vis[Math.random()*vis.length|0],t:0,s:Math.random()<.5?1:-1}}
+ if(!E)return;E.t++;const t=E.t,L=E.all?200:150;if(t>L){game.dollE=null;return}
+ const ang=t<14?Math.floor(t/3)*.13:t<L-16?.55+Math.sin(t*.9)*.02*(t%23<3?6:0):Math.max(0,.55-Math.floor((t-L+16)/3)*.13),glow=t<14?t/14:t<L-16?1:Math.max(0,(L-t)/16);
+ for(const[di,d]of DOLLS.entries()){if(!E.all&&di!==E.d)continue;
+  for(let i=Math.floor((off-W)/tw);i<=Math.ceil((off+2*W)/tw);i++){const x=i*tw-off+d[0]*sc;if(x<-10||x>W+10)continue;const y=d[1]*sc;
+   ctx.save();ctx.translate(x,y+4);ctx.rotate(ang*E.s);ctx.drawImage(im,d[0]-9,d[1]-11,18,18,-4.5,-9.5,9,9);
+   ctx.globalAlpha=glow;ctx.fillStyle='#ff2a2a';ctx.shadowColor='#ff0000';ctx.shadowBlur=3;ctx.fillRect(-1.5,-5.7,.8,.7);ctx.fillRect(.7,-5.7,.8,.7);ctx.restore()}}}
+{const _dh=drawHolos;drawHolos=function(st,t){_dh(st,t);if(st==='st_doll'&&t==='a')dollHeads()}}
+
 window.__CITY=()=>CTY;window.__CN=CNODES;window.__CR=(b,h)=>cityRun(b,h);
 
 
@@ -1925,5 +1939,5 @@ window.__GP=GP;window.__CHT=cardHtml;window.__IMG=()=>IMG;window.__SCV=()=>SC;wi
 setTimeout(()=>{if(loaded<need){}},0);
 })();
 </script>
-<script>(()=>{const t=document.getElementById('title');t.classList.add('alt');const v=t.querySelector('.tbg');if(v){v.removeAttribute('autoplay');try{v.pause()}catch(e){}v.preload='none'}})()</script><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));(()=>{const CV="11.4.3";const chk=()=>fetch("./?vc="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/v11\.\d+\.\d+/);let busy=0;try{const g=window.__G&&__G();busy=!!(g&&g.F&&!document.querySelector(".scr.on"))}catch(e){}if(m&&m[0]!=="v"+CV&&!busy&&!sessionStorage.getItem("upd_"+m[0])){sessionStorage.setItem("upd_"+m[0],1);location.reload()}}).catch(()=>{});addEventListener("load",()=>setTimeout(chk,1500));document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})})()</script></body>
+<script>(()=>{const t=document.getElementById('title');t.classList.add('alt');const v=t.querySelector('.tbg');if(v){v.removeAttribute('autoplay');try{v.pause()}catch(e){}v.preload='none'}})()</script><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));(()=>{const CV="11.4.4";const chk=()=>fetch("./?vc="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/v11\.\d+\.\d+/);let busy=0;try{const g=window.__G&&__G();busy=!!(g&&g.F&&!document.querySelector(".scr.on"))}catch(e){}if(m&&m[0]!=="v"+CV&&!busy&&!sessionStorage.getItem("upd_"+m[0])){sessionStorage.setItem("upd_"+m[0],1);location.reload()}}).catch(()=>{});addEventListener("load",()=>setTimeout(chk,1500));document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})})()</script></body>
 </html>
