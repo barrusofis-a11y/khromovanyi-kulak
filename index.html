@@ -163,6 +163,15 @@ body.fight #mu,body.fight #fs{display:none}
 .imI{flex:none;width:clamp(30px,10cqh,46px);aspect-ratio:1;background:url(a/imp_ic.webp) 0 0/3200% 100% no-repeat!important;border:none!important;filter:drop-shadow(0 0 3px #000)}
 .imM{display:inline-block;width:16px;height:16px;background:url(a/imp_ic.webp) 0 0/3200% 100% no-repeat!important;margin-left:1px}
 .imB{position:relative;flex:none;width:var(--z,clamp(42px,12cqh,58px));aspect-ratio:1;display:inline-block}
+.imCell .imB{width:clamp(84px,24cqh,116px);margin-bottom:7px}.imCell small{font-size:10px}
+.imCell .imB>.fr{display:none}
+.imCell .imB::before,.imCell .imB::after{content:'';position:absolute;clip-path:polygon(25% 4%,75% 4%,99% 50%,75% 96%,25% 96%,1% 50%)}
+.imCell .imB::before{inset:0;background:linear-gradient(160deg,var(--hc,#6b7690),#141a26 55%,var(--hc,#6b7690))}
+.imCell .imB::after{inset:5%;background:radial-gradient(circle at 50% 40%,#2a3346,#0a0d16 75%)}
+.imCell .imB>.ic{inset:16%;z-index:1;clip-path:polygon(25% 4%,75% 4%,99% 50%,75% 96%,25% 96%,1% 50%)}
+.imCell .imB>.st{z-index:2;bottom:-6px;font-size:12px}
+.imCell .imB.s1{--hc:#8a93a8}.imCell .imB.s2{--hc:#3fd17a}.imCell .imB.s3{--hc:#3aa8ff}.imCell .imB.s4{--hc:#b067ff}.imCell .imB.s5{--hc:#ffc23a}
+.imCell .imB.lk::before{opacity:.45}.imCell.sel .imB::before{--hc:#ffd84a;filter:drop-shadow(0 0 6px #ffd84a)}
 .imB>.fr{position:absolute;inset:0;background:url(a/imp_fr.webp) 0 0/500% 100% no-repeat}
 .imB>.ic{position:absolute;inset:17%;background:url(a/imp_ic.webp) 0 0/3200% 100% no-repeat}
 .imB.lk>.ic{filter:brightness(0) opacity(.6)}.imB.lk>.fr{opacity:.5}
@@ -201,7 +210,7 @@ body.fight #mu,body.fight #fs{display:none}
 <div id="root">
 <div id="wrap"><canvas id="c" width="384" height="216"></canvas></div>
 
-<div id="studio" class="scr on"><video id="stV" autoplay muted playsinline preload="auto" poster="a/studio_logo.webp"><source src="a/studio.webm" type="video/webm"><source src="a/studio.mp4" type="video/mp4"></video></div><div id="title" class="scr alt"><div class="tall"></div><div class="ver">v11.5.2</div><img class="logo" src="a/logo.webp" alt="Хромований кулак Ю-Лія"><div class="menu">
+<div id="studio" class="scr on"><video id="stV" autoplay muted playsinline preload="auto" poster="a/studio_logo.webp"><source src="a/studio.webm" type="video/webm"><source src="a/studio.mp4" type="video/mp4"></video></div><div id="title" class="scr alt"><div class="tall"></div><div class="ver">v11.5.3</div><img class="logo" src="a/logo.webp" alt="Хромований кулак Ю-Лія"><div class="menu">
  <button class="btn" data-go="arcade"><i class="mic" style="background-position:0.000% 0"></i>БИТВА</button>
  <button class="btn" data-go="deck" id="deckB"><i class="mic" style="background-position:16.667% 0"></i>КАРТКИ</button>
  <button class="btn" data-go="recs"><i class="mic" style="background-position:33.333% 0"></i>РЕКОРДИ</button>
@@ -1851,7 +1860,7 @@ function impAdd(k,n){impInit();let c=ST.imc[k];if(!c){c=ST.imc[k]={st:1,sh:0};n-
 function impFx(){if(IMFXB||!IMFXQ.length)return;IMFXB=1;const k=IMFXQ.shift(),o=document.createElement('div');o.id='imFxO';o.innerHTML=`${impBox(k,'--z:120px')}<i class="fx"></i><b>${IMP2[k][0]} ${'★'.repeat(impSt(k))}</b>`;document.body.appendChild(o);try{sfx('superon',.6)}catch(e){}setTimeout(()=>{o.remove();IMFXB=0;impFx()},1500)}
 function impIx(k){return IKEYS.indexOf(k)}
 function impIc(k,cls){return`<i class="${cls||'imI'}" style="background-position:${(impIx(k)*100/INI).toFixed(3)}% 0"></i>`}
-function impBox(k,sty){const s=impSt(k);return`<span class="imB${s?'':' lk'}" style="${sty||''}"><i class="fr" style="background-position:${(Math.max(0,s-1)*25)}% 0"></i><i class="ic" style="background-position:${(impIx(k)*100/INI).toFixed(3)}% 0"></i>${s?`<i class="st">${'★'.repeat(s)}</i>`:''}</span>`}
+function impBox(k,sty){const s=impSt(k);return`<span class="imB s${s}${s?'':' lk'}" style="${sty||''}"><i class="fr" style="background-position:${(Math.max(0,s-1)*25)}% 0"></i><i class="ic" style="background-position:${(impIx(k)*100/INI).toFixed(3)}% 0"></i>${s?`<i class="st">${'★'.repeat(s)}</i>`:''}</span>`}
 function impEq(id){impInit();const q=prog(id);return[0,1,2,3,4].map(i=>{const k=(q.eq||[])[i];return k&&IMP2[k]&&ST.imc[k]&&(i<4||(ST.city||0)>=20)?k:null})}
 function impStat(id){const eq=impEq(id).filter(Boolean),V={},cnt=[0,0,0,0,0,0,0];for(const k of eq){V[k]=impV(k);if(IMP2[k][1]!==4)cnt[IMP2[k][1]]++}
  return{V,eq,sets:cnt.map((n,i)=>i===4?0:n>=4?4:n>=2?2:0),cnt,cross:ICROSS.filter(c=>c[0].every(k=>V[k]!=null&&impSt(k)>=3))}}
@@ -1980,5 +1989,5 @@ window.__GP=GP;window.__CHT=cardHtml;window.__IMG=()=>IMG;window.__SCV=()=>SC;wi
 setTimeout(()=>{if(loaded<need){}},0);
 })();
 </script>
-<script>(()=>{const t=document.getElementById('title');t.classList.add('alt');const v=t.querySelector('.tbg');if(v){v.removeAttribute('autoplay');try{v.pause()}catch(e){}v.preload='none'}})()</script><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));(()=>{const CV="11.5.2";const chk=()=>fetch("./?vc="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/v11\.\d+\.\d+/);let busy=0;try{const g=window.__G&&__G();busy=!!(g&&g.F&&!document.querySelector(".scr.on"))}catch(e){}if(m&&m[0]!=="v"+CV&&!busy&&!sessionStorage.getItem("upd_"+m[0])){sessionStorage.setItem("upd_"+m[0],1);location.reload()}}).catch(()=>{});addEventListener("load",()=>setTimeout(chk,1500));document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})})()</script></body>
+<script>(()=>{const t=document.getElementById('title');t.classList.add('alt');const v=t.querySelector('.tbg');if(v){v.removeAttribute('autoplay');try{v.pause()}catch(e){}v.preload='none'}})()</script><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));(()=>{const CV="11.5.3";const chk=()=>fetch("./?vc="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/v11\.\d+\.\d+/);let busy=0;try{const g=window.__G&&__G();busy=!!(g&&g.F&&!document.querySelector(".scr.on"))}catch(e){}if(m&&m[0]!=="v"+CV&&!busy&&!sessionStorage.getItem("upd_"+m[0])){sessionStorage.setItem("upd_"+m[0],1);location.reload()}}).catch(()=>{});addEventListener("load",()=>setTimeout(chk,1500));document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})})()</script></body>
 </html>
