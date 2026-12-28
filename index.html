@@ -228,7 +228,7 @@ body.fight #mu,body.fight #fs{display:none}
 <div id="root">
 <div id="wrap"><canvas id="c" width="384" height="216"></canvas></div>
 
-<div id="studio" class="scr on"><video id="stV" autoplay muted playsinline preload="auto" poster="a/studio_logo.webp"><source src="a/studio.webm" type="video/webm"><source src="a/studio.mp4" type="video/mp4"></video></div><div id="title" class="scr alt"><div class="tall"></div><div class="ver">v11.6.6</div><img class="logo" src="a/logo.webp" alt="Хромований кулак Ю-Лія"><div class="menu">
+<div id="studio" class="scr on"><video id="stV" autoplay muted playsinline preload="auto" poster="a/studio_logo.webp"><source src="a/studio.webm" type="video/webm"><source src="a/studio.mp4" type="video/mp4"></video></div><div id="title" class="scr alt"><div class="tall"></div><div class="ver">v11.7.0</div><img class="logo" src="a/logo.webp" alt="Хромований кулак Ю-Лія"><div class="menu">
  <button class="btn" data-go="arcade"><i class="mic" style="background-position:0.000% 0"></i>БИТВА</button>
  <button class="btn" data-go="deck" id="deckB"><i class="mic" style="background-position:16.667% 0"></i>КАРТКИ</button>
  <button class="btn" data-go="recs"><i class="mic" style="background-position:33.333% 0"></i>РЕКОРДИ</button>
@@ -290,9 +290,9 @@ const ST={};try{Object.assign(ST,JSON.parse(localStorage.getItem('kv_fight')||'{
 function save(){try{localStorage.setItem('kv_fight',JSON.stringify(ST))}catch(e){}}
 
 // ---------- images
-const IMG={},WHT={};let loaded=0,need=0;
+const IMG0={},LZ={},IMG=new Proxy(IMG0,{get(t,k){let i=t[k];if(i===undefined&&typeof k==='string'&&LZ[k]){i=new Image();i.decoding='async';i.src=LZ[k];t[k]=i}return i}}),WHT={};const lazyK=k=>!/^(hp_|cls_|ui_|tx_|arrow)/.test(k);let loaded=0,need=0;
 function trk(i){need++;let d=0;const f=()=>{if(!d){d=1;loaded++}};if(i.complete&&i.naturalWidth)f();else{i.addEventListener('load',f);i.addEventListener('error',f)}return i}
-function load(k,src){const i=new Image();i.src=src;IMG[k]=trk(i)}
+function load(k,src){if(lazyK(k)){LZ[k]=src;return}const i=new Image();i.src=src;IMG[k]=trk(i)}
 ['vexfl','vexin','mandr','hp_full','hp_empty','arrow','toni2','toni3','toni8','tfx','tony_n','rena_n','marcus_n','sab2','sab3','cent3','cls_chrome','cls_shadow','cls_code','cls_neon','ui_frame','ui_grey','tx_fight','tx_fight2','tx_r1','tx_r2','tx_r3','tx_final','tx_ko','tx_win','tx_p1','tx_p2','tx_ready','tx_winner','tx_draw','crowd_build','crowd_jungle','drone_j','fire_j','cy_rain','cy_cube','crowd_concert','crowd_colo','crowd_bar','shishi','star','items','kiri_spr','kiri2','kfx','lys','lfx','sam','samfx','scal','scalfx','scalgrid','statues','vex','vexfx','sab8','lysk','centk','tsumk','ren','rfx','cent2','cfx','cent_spr','ts_spr','tsum3','ts_tp_spr','ts_shard','qte_ring'].forEach(k=>load(k,'a/'+k+'.webp'));
 
 ['cyber','concert','market','roof','shrine','pent','lab','waste','club','ari','train','colo','summit','bar','tea','dawn','build','vin','dunes','jungle','wagon','hall'].forEach(n=>['a','b','c'].forEach(t=>load('st_'+n+'_'+t,'a/L_'+n+'_'+t+'.webp')));['s','dl','dr'].forEach(t=>load('st_wagon_'+t,'a/L_wagon_'+t+'.webp'));
@@ -990,7 +990,8 @@ function tutTick(g,A,B){const t=g.tut;if(t.s>=5)return;t.t=(t.t||0)+1;A.hp=Math.
   if(A.st==='blockstun'&&t.pst!=='blockstun')t.bk=(t.bk||0)+1;t.pst=A.st;if(t.bk>=2||(!t.arm&&t.u>240)){t.s=3;tutFreeze(t)}}
  else if(t.s===3){B.in={};if(t.u>40){t.s=4;t.u=0;flashTxt(A,'ДОБИЙ СУПЕРНИКА!');sfx('go')}}
  else if(t.s===4){if(t.u>60)tutEnd(g)}}
-function startFight(p1,p2,stage,opts){tutUI(null);try{if(!opts.tut){ST.use=ST.use||{};ST.use[p1]=(ST.use[p1]||0)+1}}catch(e){}{const o=document.getElementById('tutO');if(o)o.remove()}try{fatPre(p1,p2)}catch(e){}game={mode:'fight',mod:opts.mod||null,stage,tut:opts.tut?{s:0,t:0}:null,arcade:opts.arcade,pvp:opts.pvp,lv:opts.lv||0,ads:rollAds(stage,[p1,p2])};
+function startFight(p1,p2,stage,opts){const r=startFight0(p1,p2,stage,opts);try{ldwStart()}catch(e){}return r}
+function startFight0(p1,p2,stage,opts){tutUI(null);try{if(!opts.tut){ST.use=ST.use||{};ST.use[p1]=(ST.use[p1]||0)+1}}catch(e){}{const o=document.getElementById('tutO');if(o)o.remove()}try{fatPre(p1,p2)}catch(e){}game={mode:'fight',mod:opts.mod||null,stage,tut:opts.tut?{s:0,t:0}:null,arcade:opts.arcade,pvp:opts.pvp,lv:opts.lv||0,ads:rollAds(stage,[p1,p2])};
  const a=mkF(p1,0,110,1,false),b=mkF(p2,1,W-110,-1,!opts.pvp,Math.max(0,Math.min(4,(opts.lv||0)+DF().lv)));game.F=[a,b];for(const f of game.F){f.hp=f.c.hp*1.6*(f.cpu?DF().hp:1)*(f.cpu&&opts.top?1.2:1);f.maxhp=f.hp;f.dmgMul=f.cpu?DF().dm*(opts.top?1.12:1):1}
  if(opts.pk){a.hp*=opts.pk;a.maxhp=a.hp;a.dmgMul*=opts.pk}if(!opts.pvp)fxPlayer(a);a.erg=opts.pvp?.75:ERGL[Math.min(LVMAX,prog(a.id).lv)-1];b.erg=opts.pvp?.75:.68;if(!opts.pvp)impPost(a,b);a.mv=opts.pvp?3:plMv(a.id);b.mv=opts.pvp?3:(opts.mv!=null?opts.mv:DMV[ST.diff==null?1:ST.diff]);mvHud(a);if(opts.ok){b.hp*=opts.ok;b.maxhp=b.hp;b.dmgMul*=opts.ok}if(opts.mod==='glass')for(const f of game.F){f.maxhp*=.3;f.hp=f.maxhp}if(opts.mod==='sup')for(const f of game.F)f.pwB=(f.pwB||1)*2;
  game.round=null;newRound();showScr(null);$('ctl').style.visibility='';{const n=SPN[p1]||['СПЕЦ 1','СПЕЦ 2'];}for(const k in PULSE)PULSE[k]=0;$('ctl').classList.toggle('on',isTouch&&!opts.pvp);{const TONI=['mus_toni_glam.mp3','mus_toni_rock.mp3','mus_steel_swagger.mp3'],rnd=a=>a[Math.random()*a.length|0];playMusic(stage==='st_concert'?rnd(TONI):stage==='st_jungle'?'mus_jungle.mp3':nextDyn())};game.onEnd=opts.onEnd}
@@ -1311,9 +1312,13 @@ function render(){ctx.setTransform(RS,0,0,RS,0,0);ctx.fillStyle='#000';ctx.fillR
  ctx.setTransform(RS,0,0,RS,0,0);post();{const sk=game.F.find(f=>f.id==='scal'&&f.st==='win');if(sk&&IMG.scalgrid&&sk.t>=48&&sk.t<100){const k=Math.min(7,(sk.t-48)/6|0),cw=IMG.scalgrid.width/8;if(sk.t===48)sfx('shield',1);ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=sk.t>92?(100-sk.t)/8:1;ctx.drawImage(IMG.scalgrid,k*cw,0,cw,IMG.scalgrid.height,0,0,W,H);ctx.restore()}}if(game.cine){drawCine();return}hud();drawQTE();
  if(paused){ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(0,0,W,H)}}
 let SLOW=0;const GH=[];
-let last=0,acc=0;function loop(ts){const dt=Math.min(100,ts-(last||ts));last=ts;
+let last=0,acc=0;function loop(ts){const dt=Math.min(100,ts-(last||ts));last=ts;if(LDW&&!ldwChk()){acc=0;requestAnimationFrame(loop);return}
  if(SW.on){if(!game||game.mode!=='fight'||paused){SW.on=0}else if(performance.now()-SW.t0>SWMS){SW.on=0;const f=SW.f;if(SW.n>0&&f&&f.st!=='ko'&&game.round&&!game.round.over){f.finMul=Math.min(3,1+SW.n*.05);f.finDir=SW.dir;f.atk=null;f.hb=null;f.crouch=false;f.st='idle';startAttack(f,'fin');fx.push({k:'txt',x:f.x,y:f.y-f.c.hh-14,t:0,txt:'+'+Math.round((f.finMul-1)*100)+'% ШКОДИ!',col:'#ffd400'})}}}
  acc+=dt*(SW.on?.12:SLOW>0?.3:1);while(acc>=1000/60){step();if(SLOW>0)SLOW--;for(let i=GH.length-1;i>=0;i--)if(--GH[i].l<=0)GH.splice(i,1);acc-=1000/60}render();requestAnimationFrame(loop)}requestAnimationFrame(loop);
+let LDW=null,LDK=new Set();const LDP=['idle','walk','jump','crouch','block'];
+function ldwKeys(){const K=new Set();try{for(const f of game.F){const sv={st:f.st,t:f.t,atk:f.atk,vx:f.vx};for(const ps of LDP)for(const st of ['idle','walk','hurt','down'])for(let t=0;t<40;t+=8){try{Object.assign(f,{st,t,atk:null});const d=f.c.fr(ps,t,f);if(d&&d.k)K.add(d.k)}catch(e){}}Object.assign(f,sv)}}catch(e){}if(game.stage)for(const t of ['a','b','c'])if(LZ[game.stage+'_'+t])K.add(game.stage+'_'+t);return K}
+function ldwStart(){if(!game||game.mode!=='fight')return;const K=ldwKeys();for(const k of LDK)if(!K.has(k)&&IMG0[k]){try{IMG0[k].src=''}catch(e){}delete IMG0[k]}LDK=K;const L=[...K].map(k=>IMG[k]).filter(Boolean);LDW={L,t0:performance.now()};if(!ldwChk()){let o=document.getElementById('ldw');if(!o){o=document.createElement('div');o.id='ldw';o.style.cssText='position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:#05030c;color:#ffd400;font:700 14px/1 system-ui;letter-spacing:.2em';o.textContent='ЗАВАНТАЖЕННЯ БОЮ…';document.body.appendChild(o)}o.style.display='flex'}}
+window.__IM0=()=>IMG0;function ldwChk(){if(!LDW)return true;const ok=LDW.L.every(i=>i.complete)||performance.now()-LDW.t0>12000;if(ok){LDW=null;const o=document.getElementById('ldw');if(o)o.style.display='none'}return ok}
 
 // ---------- screens
 addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.btn,.back,[id$="Back"],#dkHub');if(b&&/^\s*◀/.test(b.textContent||''))sfx('ui_back',.8)},true);
@@ -2019,5 +2024,5 @@ window.__GP=GP;window.__CHT=cardHtml;window.__IMG=()=>IMG;window.__SCV=()=>SC;wi
 setTimeout(()=>{if(loaded<need){}},0);
 })();
 </script>
-<script>(()=>{const t=document.getElementById('title');t.classList.add('alt');const v=t.querySelector('.tbg');if(v){v.removeAttribute('autoplay');try{v.pause()}catch(e){}v.preload='none'}})()</script><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));(()=>{const CV="11.6.6";const chk=()=>fetch("./?vc="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/v11\.\d+\.\d+/);let busy=0;try{const g=window.__G&&__G();busy=!!(g&&g.F&&!document.querySelector(".scr.on"))}catch(e){}if(m&&m[0]!=="v"+CV&&!busy&&!sessionStorage.getItem("upd_"+m[0])){sessionStorage.setItem("upd_"+m[0],1);location.reload()}}).catch(()=>{});addEventListener("load",()=>setTimeout(chk,1500));document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})})()</script></body>
+<script>(()=>{const t=document.getElementById('title');t.classList.add('alt');const v=t.querySelector('.tbg');if(v){v.removeAttribute('autoplay');try{v.pause()}catch(e){}v.preload='none'}})()</script><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));(()=>{const CV="11.7.0";const chk=()=>fetch("./?vc="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/v11\.\d+\.\d+/);let busy=0;try{const g=window.__G&&__G();busy=!!(g&&g.F&&!document.querySelector(".scr.on"))}catch(e){}if(m&&m[0]!=="v"+CV&&!busy&&!sessionStorage.getItem("upd_"+m[0])){sessionStorage.setItem("upd_"+m[0],1);location.reload()}}).catch(()=>{});addEventListener("load",()=>setTimeout(chk,1500));document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})})()</script></body>
 </html>
