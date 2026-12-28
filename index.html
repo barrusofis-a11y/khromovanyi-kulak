@@ -228,7 +228,7 @@ body.fight #mu,body.fight #fs{display:none}
 <div id="root">
 <div id="wrap"><canvas id="c" width="384" height="216"></canvas></div>
 
-<div id="studio" class="scr on"><video id="stV" autoplay muted playsinline preload="auto" poster="a/studio_logo.webp"><source src="a/studio.webm" type="video/webm"><source src="a/studio.mp4" type="video/mp4"></video></div><div id="title" class="scr alt"><div class="tall"></div><div class="ver">v11.6.1</div><img class="logo" src="a/logo.webp" alt="Хромований кулак Ю-Лія"><div class="menu">
+<div id="studio" class="scr on"><video id="stV" autoplay muted playsinline preload="auto" poster="a/studio_logo.webp"><source src="a/studio.webm" type="video/webm"><source src="a/studio.mp4" type="video/mp4"></video></div><div id="title" class="scr alt"><div class="tall"></div><div class="ver">v11.6.2</div><img class="logo" src="a/logo.webp" alt="Хромований кулак Ю-Лія"><div class="menu">
  <button class="btn" data-go="arcade"><i class="mic" style="background-position:0.000% 0"></i>БИТВА</button>
  <button class="btn" data-go="deck" id="deckB"><i class="mic" style="background-position:16.667% 0"></i>КАРТКИ</button>
  <button class="btn" data-go="recs"><i class="mic" style="background-position:33.333% 0"></i>РЕКОРДИ</button>
@@ -350,7 +350,7 @@ const CH={
   if(p.st==='down'||p.st==='ko'){k='hurt';if(p.y<G-1)i=3;else if(p.st==='down'&&p.t>40)i=5;else{i=4;nr=1}}
   else if(p.st==='hurt'||p.st==='dizzy'||p.st==='thrown'){k='hurt';i=p.st==='dizzy'?2:(p.t<6?1:2)}
   else if(p.atk==='super'){if(p.at<44){k='guitar';i=p.at<6?0:p.at<12?1:p.at<36?[2,3,4][(p.at>>2)%3]:5}else if(!p.kst){k='sweep';i=2}else{const q=p.at-p.kst;if(q<28){k='gsmash';i=pr(q,28)}else{k='gp';i=q<36?3:q<46?4:5}}}
-  else switch(pose){case'walk':k='walk';i=(t>>3)%6;break;case'jump':k='jump';i=p.vy<-4?1:p.vy<-1?2:p.vy<1.5?3:4;break;
+  else switch(pose){case'walk':k='walk';i=(t/6|0)%6;break;case'jump':k='jump';i=p.vy<-4?1:p.vy<-1?2:p.vy<1.5?3:4;break;
    case'block':k='hurt';i=0;break;case'crouch':case'cblock':k='low';i=1;break;case'cpunch':k='sweep';i=pr(p.at,23);break;case'cshot':k='low';i=1;break;
    case'apunch':case'ashot':k='air';i=Math.min(5,1+(p.at>>2));break;
    case'special':k='chip';i=pr(p.at,40);break;
@@ -380,7 +380,7 @@ const CH={
    if(p.st==='down'||p.st==='ko'){k='hurt';nr=1;if(p.y<G-1)i=2;else if(p.st==='down'&&p.t>40)i=p.t>52?5:4;else i=p.st==='ko'?4:3}
    else if(p.st==='hurt'||p.st==='dizzy'||p.st==='thrown'){k='hurt';i=p.st==='dizzy'?1:(p.t<6?0:1)}
    else if(p.atk==='super'){if(p.at<36){k='ult1';i=Math.min(5,p.at/6|0)}else if(p.rmk&&p.at<70){k='ult2';i=((p.at-36)>>2)%4}else{k='ult2';i=p.at<84?4:5}}
-   else switch(pose){case'walk':k='walk';i=(t>>3)%6;break;case'jump':k='jump';i=p.vy<-4?1:p.vy<-1?2:p.vy<1.5?3:4;break;
+   else switch(pose){case'walk':k='walk';i=(t/6|0)%6;break;case'jump':k='jump';i=p.vy<-4?1:p.vy<-1?2:p.vy<1.5?3:4;break;
     case'block':k='block';i=p.st==='blockstun'?2:1;break;case'crouch':case'cblock':case'cshot':k='low';i=0;break;case'cpunch':k='low';i=[1,2,2,3,4,5][pr(p.at,23)];break;
     case'apunch':case'ashot':k='air';i=Math.min(3,1+(p.at>>2));break;
     case'shot':k='shot';i=pr(p.at,26);break;case'special':k='dash';i=p.at<10?1:pr(p.at,30);break;
@@ -397,7 +397,7 @@ const CH={
   fr:(pose,t,p)=>{let k='c1',i=0,nr=0;const pr=(n,d)=>Math.min(5,Math.floor(n/d*6));
    if(p.st==='down'||p.st==='ko'){k='hurt';if(p.y<G-1)i=3;else if(p.st==='down'&&p.t>40)i=5;else{i=4;nr=1}}
    else if(p.st==='hurt'||p.st==='dizzy'||p.st==='thrown'){k='hurt';i=p.st==='dizzy'?2:(p.t<6?1:2)}
-   else switch(pose){case'walk':k='walk';i=(t>>3)%6;break;case'jump':k='jump';i=p.vy<-4?1:p.vy<-1?2:p.vy<1.5?3:4;break;
+   else switch(pose){case'walk':k='walk';i=(t/6|0)%6;break;case'jump':k='jump';i=p.vy<-4?1:p.vy<-1?2:p.vy<1.5?3:4;break;
     case'block':k='hurt';i=0;break;case'ult':k='ult';i=pr(p.at,50);break;case'crouch':case'cblock':case'cshot':k='low';i=1;break;case'cpunch':k='low';i=pr(p.at,23);break;
     case'apunch':case'ashot':k='air';i=Math.min(5,(p.at>>2));break;
     case'shot':k='throw';i=[0,1,2,2,4,5][pr(p.at,30)];break;case'special':k='spin';i=pr(p.at,36);break;
@@ -421,7 +421,7 @@ const CH={
    {let k3=null,j=0,nr3=0;
     if(p.st==='down'||p.st==='ko'){k3='hurt';if(p.y<G-1)j=p.vy<0?2:3;else if(p.st==='down'&&p.t>40)j=5;else{j=4;nr3=1}}
     else if(p.st==='hurt'||p.st==='dizzy'||p.st==='thrown'){k3='hurt';j=p.t<6?0:1}
-    else if(pose==='walk'){k3='walk';j=(t>>3)%6}
+    else if(pose==='walk'){k3='walk';j=(t/6|0)%6}
     else if(pose==='jump'){k3='jump';j=p.vy<-3?2:p.vy<1?3:4}
     else if(pose==='crouch'||pose==='cblock'){k3='low';j=0}
     else if(pose==='cpunch'){k3='low';j=pr(p.at,22)}
@@ -438,7 +438,7 @@ const CH={
    if(p.st==='down'||p.st==='ko'){k='hurt';if(p.y<G-1)i=2;else if(p.st==='down'&&p.t>40)i=5;else{i=4;nr=1}}
    else if(p.st==='hurt'||p.st==='dizzy'||p.st==='thrown'){k='hurt';i=p.t<6?0:1}
    else if(p.atk==='super'){k='csup';i=p.at<6?0:p.at<14?1:p.at<26?2:p.at<38?3:p.at<50?4:5}
-   else switch(pose){case'walk':k='walk';i=(t>>3)%6;break;case'jump':k='jump';i=p.vy<-4?1:p.vy<-1?2:p.vy<1.5?3:4;break;
+   else switch(pose){case'walk':k='walk';i=(t/6|0)%6;break;case'jump':k='jump';i=p.vy<-4?1:p.vy<-1?2:p.vy<1.5?3:4;break;
     case'block':k='block';i=p.st==='blockstun'?3:2;break;case'crouch':case'cblock':case'cshot':k='low';i=1;break;case'cpunch':k='low';i=pr(p.at,23);break;
     case'apunch':case'ashot':k='air';i=Math.min(4,1+(p.at>>2));break;
     case'shot':k='bolt';i=pr(p.at,27);break;case'special':k='tele';i=pr(p.at,36);break;
@@ -453,7 +453,7 @@ const CH={
    if(p.st==='down'||p.st==='ko'){k='hurt';if(p.y<G-1)i=2;else if(p.st==='down'&&p.t>40)i=p.t>52?5:4;else{i=3;nr=1}}
    else if(p.st==='hurt'||p.st==='dizzy'||p.st==='thrown'){k='hurt';i=p.st==='dizzy'?1:(p.t<6?0:1)}
    else if(p.atk==='super'){if(p.at<40){k='sup';i=pr(p.at,40)}else{k='fin';i=!p.kst?(p.at>>2)%2:Math.min(5,2+((p.at-p.kst)>>3))}}
-   else switch(pose){case'walk':k='walk';i=(t>>3)%6;break;case'jump':k='jump';i=p.vy<-4?1:p.vy<-1?2:p.vy<1.5?3:4;break;
+   else switch(pose){case'walk':k='walk';i=(t/6|0)%6;break;case'jump':k='jump';i=p.vy<-4?1:p.vy<-1?2:p.vy<1.5?3:4;break;
     case'block':k='block';i=p.st==='blockstun'?2:1;break;case'crouch':case'cblock':case'cshot':k='low';i=0;break;case'cpunch':k='low';i=pr(p.at,23);break;
     case'apunch':case'ashot':k='air';i=Math.min(3,1+(p.at>>2));break;
     case'shot':k='shot';i=pr(p.at,28);break;case'special':k='heavy';i=pr(p.at,34);break;
@@ -468,7 +468,7 @@ const CH={
    if(p.st==='down'||p.st==='ko'){k='hurt';nr=1;if(p.y<G-1)i=2;else if(p.st==='down'&&p.t>40)i=p.t>52?5:4;else i=p.st==='ko'?4:3}
    else if(p.st==='hurt'||p.st==='dizzy'||p.st==='thrown'){k='hurt';i=p.st==='dizzy'?1:(p.t<6?0:1)}
    else if(p.atk==='super'){if(!p.kst){if(p.at<14){k='sup1';i=Math.min(2,p.at/5|0)}else{k='sup1';i=3+((p.at>>2)&1)}}else{const q=p.at-p.kst;if(q<8){k='sup1';i=5}else if(q<=44){k='sup2';i=1+((q>>2)%3)}else{k='sup2';i=q<54?4:5}}}
-   else switch(pose){case'walk':k='walk';i=(t>>3)%6;break;case'jump':k='jump';i=p.vy<-4?1:p.vy<1.5?2:3;break;
+   else switch(pose){case'walk':k='walk';i=(t/6|0)%6;break;case'jump':k='jump';i=p.vy<-4?1:p.vy<1.5?2:3;break;
     case'block':k='block';i=p.st==='blockstun'?2:1;break;case'crouch':case'cblock':case'cshot':k='low';i=2;break;case'cpunch':k='low';i=[2,2,3,3,4,2][pr(p.at,23)];break;
     case'apunch':case'ashot':k='air';i=Math.min(3,1+(p.at>>2));break;
     case'shot':k='shot';i=pr(p.at,28);break;case'special':k='head';i=pr(p.at,32);break;
@@ -483,7 +483,7 @@ const CH={
    if(p.st==='down'||p.st==='ko'){k='hurt';nr=1;if(p.y<G-1)i=2;else if(p.st==='down'&&p.t>40)i=5;else i=p.st==='ko'?4:3}
    else if(p.st==='hurt'||p.st==='dizzy'||p.st==='thrown'){k='hurt';i=p.st==='dizzy'?1:(p.t<6?0:1)}
    else if(p.atk==='super'){const a=p.at;if(a<20){k='sup1';i=a<5?0:a<9?1:a<14?2:3}else if(a<36){k='burrow';i=Math.min(5,(a-20)/3|0)}else if(a<60){k='emerge';i=0}else if(p.y<G-1){k='emerge';i=p.vy<-5?1:p.vy<-1.5?2:p.vy<2?3:4}else{k='emerge';i=5}}
-   else switch(pose){case'walk':k='walk';i=(t>>3)%6;break;case'jump':k='jump';i=p.vy<-4?2:p.vy<1.5?3:4;break;
+   else switch(pose){case'walk':k='walk';i=(t/6|0)%6;break;case'jump':k='jump';i=p.vy<-4?2:p.vy<1.5?3:4;break;
     case'block':k='block';i=p.st==='blockstun'?2:1;break;case'crouch':case'cblock':case'cshot':k='sweep';i=2;break;case'cpunch':k='sweep';i=[1,2,2,3,3,4][pr(p.at,23)];break;
     case'apunch':case'ashot':k='air';i=Math.min(4,1+(p.at>>2));break;
     case'shot':k='shot';i=pr(p.at,28);break;case'special':{const q=p.at;k='storm';i=q<6?0:q<12?1:q<48?2+((q>>3)&1):q<54?4:5;break}
@@ -2019,5 +2019,5 @@ window.__GP=GP;window.__CHT=cardHtml;window.__IMG=()=>IMG;window.__SCV=()=>SC;wi
 setTimeout(()=>{if(loaded<need){}},0);
 })();
 </script>
-<script>(()=>{const t=document.getElementById('title');t.classList.add('alt');const v=t.querySelector('.tbg');if(v){v.removeAttribute('autoplay');try{v.pause()}catch(e){}v.preload='none'}})()</script><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));(()=>{const CV="11.6.1";const chk=()=>fetch("./?vc="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/v11\.\d+\.\d+/);let busy=0;try{const g=window.__G&&__G();busy=!!(g&&g.F&&!document.querySelector(".scr.on"))}catch(e){}if(m&&m[0]!=="v"+CV&&!busy&&!sessionStorage.getItem("upd_"+m[0])){sessionStorage.setItem("upd_"+m[0],1);location.reload()}}).catch(()=>{});addEventListener("load",()=>setTimeout(chk,1500));document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})})()</script></body>
+<script>(()=>{const t=document.getElementById('title');t.classList.add('alt');const v=t.querySelector('.tbg');if(v){v.removeAttribute('autoplay');try{v.pause()}catch(e){}v.preload='none'}})()</script><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));(()=>{const CV="11.6.2";const chk=()=>fetch("./?vc="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/v11\.\d+\.\d+/);let busy=0;try{const g=window.__G&&__G();busy=!!(g&&g.F&&!document.querySelector(".scr.on"))}catch(e){}if(m&&m[0]!=="v"+CV&&!busy&&!sessionStorage.getItem("upd_"+m[0])){sessionStorage.setItem("upd_"+m[0],1);location.reload()}}).catch(()=>{});addEventListener("load",()=>setTimeout(chk,1500));document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})})()</script></body>
 </html>
