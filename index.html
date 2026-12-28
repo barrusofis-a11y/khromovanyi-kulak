@@ -228,7 +228,7 @@ body.fight #mu,body.fight #fs{display:none}
 <div id="root">
 <div id="wrap"><canvas id="c" width="384" height="216"></canvas></div>
 
-<div id="studio" class="scr on"><video id="stV" autoplay muted playsinline preload="auto" poster="a/studio_logo.webp"><source src="a/studio.webm" type="video/webm"><source src="a/studio.mp4" type="video/mp4"></video></div><div id="title" class="scr alt"><div class="tall"></div><div class="ver">v11.7.0</div><img class="logo" src="a/logo.webp" alt="Хромований кулак Ю-Лія"><div class="menu">
+<div id="studio" class="scr on"><video id="stV" autoplay muted playsinline preload="auto" poster="a/studio_logo.webp"><source src="a/studio.webm" type="video/webm"><source src="a/studio.mp4" type="video/mp4"></video></div><div id="title" class="scr alt"><div class="tall"></div><div class="ver">v11.7.1</div><img class="logo" src="a/logo.webp" alt="Хромований кулак Ю-Лія"><div class="menu">
  <button class="btn" data-go="arcade"><i class="mic" style="background-position:0.000% 0"></i>БИТВА</button>
  <button class="btn" data-go="deck" id="deckB"><i class="mic" style="background-position:16.667% 0"></i>КАРТКИ</button>
  <button class="btn" data-go="recs"><i class="mic" style="background-position:33.333% 0"></i>РЕКОРДИ</button>
@@ -1239,7 +1239,7 @@ function drawCine(){const C0=CINE[game.cine.k];if(C0.vid){const v=VID[C0.vid];ct
 const SEAM={st_hall:1,st_wagon:1,st_roof:1,st_market:1,st_concert:1,st_cyber:1,st_shrine:1,st_pent:1,st_lab:1,st_waste:1,st_club:1,st_ari:1,st_train:1,st_colo:1,st_summit:1,st_bar:1,st_tea:1,st_dawn:1,st_build:1,st_vin:1,st_dunes:1,st_jungle:1};
 const MP4H=!!document.createElement('video').canPlayType('video/mp4; codecs="avc1.42E01E"');
 const HOLOS={st_market:{f:'holo_yu',sw:380,sh:360,h:96,y0:58,px:.62,per:26,t0:3,t1:15,lay:'b'},st_concert:{f:'holo_toni',sw:300,sh:360,h:150,y0:22,px:.5,per:22,t0:2,t1:16,lay:'a'}};
-const ADS=[{f:'holo_tea',sw:270,sh:360,h:86},{f:'holo_eye',sw:356,sh:240,h:50},{f:'holo_ari',sw:340,sh:296,h:60,lum:1},{f:'holo_drag',img:1,png:1,sw:260,sh:300,h:72}];
+const ADS=[{f:'holo_tea',sw:270,sh:360,h:86},{f:'holo_ari',sw:340,sh:296,h:60,lum:1},{f:'holo_drag',img:1,png:1,sw:260,sh:300,h:72}];
 const mkV=f=>{const v=document.createElement('video');v.src='a/'+f+(MP4H?'.mp4':'.webm');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='none';return v};
 for(const k in HOLOS)HOLOS[k].v=mkV(HOLOS[k].f);
 for(const o of ADS){if(o.img){o.im=new Image();o.im.src='a/'+o.f+(o.png?'.png':'.webp');trk(o.im)}else o.v=mkV(o.f)}
@@ -2024,5 +2024,5 @@ window.__GP=GP;window.__CHT=cardHtml;window.__IMG=()=>IMG;window.__SCV=()=>SC;wi
 setTimeout(()=>{if(loaded<need){}},0);
 })();
 </script>
-<script>(()=>{const t=document.getElementById('title');t.classList.add('alt');const v=t.querySelector('.tbg');if(v){v.removeAttribute('autoplay');try{v.pause()}catch(e){}v.preload='none'}})()</script><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));(()=>{const CV="11.7.0";const chk=()=>fetch("./?vc="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/v11\.\d+\.\d+/);let busy=0;try{const g=window.__G&&__G();busy=!!(g&&g.F&&!document.querySelector(".scr.on"))}catch(e){}if(m&&m[0]!=="v"+CV&&!busy&&!sessionStorage.getItem("upd_"+m[0])){sessionStorage.setItem("upd_"+m[0],1);location.reload()}}).catch(()=>{});addEventListener("load",()=>setTimeout(chk,1500));document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})})()</script></body>
+<script>(()=>{const t=document.getElementById('title');t.classList.add('alt');const v=t.querySelector('.tbg');if(v){v.removeAttribute('autoplay');try{v.pause()}catch(e){}v.preload='none'}})()</script><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));(()=>{const CV="11.7.1";const chk=()=>fetch("./?vc="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/v11\.\d+\.\d+/);let busy=0;try{const g=window.__G&&__G();busy=!!(g&&g.F&&!document.querySelector(".scr.on"))}catch(e){}if(m&&m[0]!=="v"+CV&&!busy&&!sessionStorage.getItem("upd_"+m[0])){sessionStorage.setItem("upd_"+m[0],1);location.reload()}}).catch(()=>{});addEventListener("load",()=>setTimeout(chk,1500));document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})})()</script></body>
 </html>
