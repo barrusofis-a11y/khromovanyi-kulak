@@ -228,7 +228,7 @@ body.fight #mu,body.fight #fs{display:none}
 <div id="root">
 <div id="wrap"><canvas id="c" width="384" height="216"></canvas></div>
 
-<div id="studio" class="scr on"><video id="stV" autoplay muted playsinline preload="auto" poster="a/studio_logo.webp"><source src="a/studio.webm" type="video/webm"><source src="a/studio.mp4" type="video/mp4"></video></div><div id="title" class="scr alt"><div class="tall"></div><div class="ver">v11.9.2</div><img class="logo" src="a/logo.webp" alt="Хромований кулак Ю-Лія"><div class="menu">
+<div id="studio" class="scr on"><video id="stV" autoplay muted playsinline preload="auto" poster="a/studio_logo.webp"><source src="a/studio.webm" type="video/webm"><source src="a/studio.mp4" type="video/mp4"></video></div><div id="title" class="scr alt"><div class="tall"></div><div class="ver">v11.9.3</div><img class="logo" src="a/logo.webp" alt="Хромований кулак Ю-Лія"><div class="menu">
  <button class="btn" data-go="arcade"><i class="mic" style="background-position:0.000% 0"></i>БИТВА</button>
  <button class="btn" data-go="deck" id="deckB"><i class="mic" style="background-position:16.667% 0"></i>КАРТКИ</button>
  <button class="btn" data-go="recs"><i class="mic" style="background-position:33.333% 0"></i>РЕКОРДИ</button>
@@ -1744,7 +1744,7 @@ function r8Fr(pose,t,p){let k='shot',i=0,nr=0;const p8=(n,d)=>Math.min(7,Math.ma
   case'apunch':case'ashot':k='jump';i=3;break;case'shot':k='shot';i=p8(p.at,26);break;case'special':k='leap';i=p8(p.at,30);break;
   case'punch':case'jab':k='jab';i=p8(p.at,18);break;case'kick':k='low';i=p8(p.at,22);break;case'elbow':k='knee';i=p8(p.at,24);break;
   case'kick2':case'fin':k='audit';i=p8(p.at,24);break;case'heavy':k='spin';i=p8(p.at,26);break;case'grab':k='knee';i=2;break;
-  case'win':if(RG&&RG.n%2===0){k='aim';i=Math.min(5,2+(t/10|0))}else{k='win';i=Math.min(7,t/10|0)}break;default:k='idle2';i=(t/8|0)%8}
+  case'win':if(RG&&RG.n%2===0){k='aim';i=Math.min(5,2+(t/10|0))}else{k='win';i=Math.min(7,t/10|0)}break;default:k='idle';i=(t/8|0)%8}
  const q=R8M[k][i];return{k:'rena8',r:[q[0],q[1],q[2],q[3]],ax:k==='knock'&&i>=2&&i<=4?q[2]/2:q[4],ay:q[5],s:.5,nr}}
 load('rena8','a/rena8.webp');CH.rena.fr=r8Fr;
 
@@ -2041,5 +2041,5 @@ window.__GP=GP;window.__CHT=cardHtml;window.__IMG=()=>IMG;window.__SCV=()=>SC;wi
 setTimeout(()=>{if(loaded<need){}},0);
 })();
 </script>
-<script>(()=>{const t=document.getElementById('title');t.classList.add('alt');const v=t.querySelector('.tbg');if(v){v.removeAttribute('autoplay');try{v.pause()}catch(e){}v.preload='none'}})()</script><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));(()=>{const CV="11.9.2";const chk=()=>fetch("./?vc="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/v11\.\d+\.\d+/);let busy=0;try{const g=window.__G&&__G();busy=!!(g&&g.F&&!document.querySelector(".scr.on"))}catch(e){}if(m&&m[0]!=="v"+CV&&!busy&&!sessionStorage.getItem("upd_"+m[0])){sessionStorage.setItem("upd_"+m[0],1);location.reload()}}).catch(()=>{});addEventListener("load",()=>setTimeout(chk,1500));document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})})()</script></body>
+<script>(()=>{const t=document.getElementById('title');t.classList.add('alt');const v=t.querySelector('.tbg');if(v){v.removeAttribute('autoplay');try{v.pause()}catch(e){}v.preload='none'}})()</script><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));(()=>{const CV="11.9.3";const chk=()=>fetch("./?vc="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/v11\.\d+\.\d+/);let busy=0;try{const g=window.__G&&__G();busy=!!(g&&g.F&&!document.querySelector(".scr.on"))}catch(e){}if(m&&m[0]!=="v"+CV&&!busy&&!sessionStorage.getItem("upd_"+m[0])){sessionStorage.setItem("upd_"+m[0],1);location.reload()}}).catch(()=>{});addEventListener("load",()=>setTimeout(chk,1500));document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})})()</script></body>
 </html>
