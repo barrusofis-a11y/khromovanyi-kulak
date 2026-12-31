@@ -228,7 +228,7 @@ body.fight #mu,body.fight #fs{display:none}
 <div id="root">
 <div id="wrap"><canvas id="c" width="384" height="216"></canvas></div>
 
-<div id="studio" class="scr on"><video id="stV" autoplay muted playsinline preload="auto" poster="a/studio_logo.webp"><source src="a/studio.webm" type="video/webm"><source src="a/studio.mp4" type="video/mp4"></video></div><div id="title" class="scr alt"><div class="tall"></div><div class="ver">v11.9.10</div><img class="logo" src="a/logo.webp" alt="Хромований кулак Ю-Лія"><div class="menu">
+<div id="studio" class="scr on"><video id="stV" autoplay muted playsinline preload="auto" poster="a/studio_logo.webp"><source src="a/studio.webm" type="video/webm"><source src="a/studio.mp4" type="video/mp4"></video></div><div id="title" class="scr alt"><div class="tall"></div><div class="ver">v11.10.0</div><img class="logo" src="a/logo.webp" alt="Хромований кулак Ю-Лія"><div class="menu">
  <button class="btn" data-go="arcade"><i class="mic" style="background-position:0.000% 0"></i>БИТВА</button>
  <button class="btn" data-go="deck" id="deckB"><i class="mic" style="background-position:16.667% 0"></i>КАРТКИ</button>
  <button class="btn" data-go="recs"><i class="mic" style="background-position:33.333% 0"></i>РЕКОРДИ</button>
@@ -1757,6 +1757,77 @@ function r8Fx(f){if(f.id!=='rena'||!IMG.rena8fx||!IMG.rena8fx.naturalWidth)retur
  if(f.atk==='super'&&f.at<36){const o=game.F.find(q=>q!==f);if(o){const a=Math.min(1,f.at/8);dr(10,o.x-o.face*0,o.y-(o.c.hh||60)*.8,.32,a*.9);dr(11,o.x-40,o.y-(o.c.hh||60)*(.2+.6*((f.at%18)/18)),.5,a*.7)}}}
 drawFighter=(f0=>function(f){f0(f);try{r8Fx(f)}catch(e){}})(drawFighter);
 window.__FR=()=>frame;load('rena8','a/rena8.webp');load('rena8fx','a/rena8fx.webp');CH.rena.fr=r8Fr;
+/* ===== СТАТИСТИКА: збір даних боїв (stats/{uid}) і прихований екран власника ===== */
+const STX={doc:null,loaded:0,busy:0,dirty:0,owner:null};
+function stxMode(o){if(o.tut)return null;if(o.pvp)return'pvp';if('mod' in o)return'city';if(o.arcade)return'ladder';return'duel'}
+async function stxLoad(){if(STX.loaded)return STX.doc;const db=await rdb();if(!db)return null;try{const sn=await db.doc('stats/'+RDB.uid).get();STX.doc=sn.exists?JSON.parse(JSON.stringify(sn.data())):{};STX.loaded=1}catch(e){return null}return STX.doc}
+function stxInc(o,k,v){o[k]=(o[k]||0)+(v==null?1:v)}
+async function stxSave(){if(STX.busy){STX.dirty=1;return}STX.busy=1;try{const db=await rdb();if(db&&STX.doc){STX.doc.t=Date.now();await db.doc('stats/'+RDB.uid).set(STX.doc)}}catch(e){}STX.busy=0;if(STX.dirty){STX.dirty=0;stxSave()}}
+async function stxRecord(r){const d=await stxLoad();if(!d)return;
+ d.v=1;d.nick=ST.nick||'';d.first=d.first||Date.now();stxInc(d,'fights');if(r.win)stxInc(d,'wins');
+ d.m=d.m||{};const m=d.m[r.mode]=d.m[r.mode]||{};stxInc(m,'f');if(r.win)stxInc(m,'w');
+ d.c=d.c||{};const c=d.c[r.p1]=d.c[r.p1]||{};stxInc(c,'f');if(r.win)stxInc(c,'w');stxInc(c,'rw',r.rw);stxInc(c,'rl',r.rl);stxInc(c,'tm',r.tm);stxInc(c,'dd',r.dd);stxInc(c,'dt',r.dt);stxInc(c,'su',r.su);stxInc(c,'sp',r.sp);stxInc(c,'sh',r.sh);if(r.fa)stxInc(c,'fa');if(r.fl)stxInc(c,'fl');if(r.fd)stxInc(c,'fd');
+ if(r.mode!=='pvp'){d.o=d.o||{};const o=d.o[r.p2]=d.o[r.p2]||{};stxInc(o,'f');if(r.win)stxInc(o,'w')}
+ d.mu=d.mu||{};const mu=d.mu[r.p1+'|'+r.p2]=d.mu[r.p1+'|'+r.p2]||{};stxInc(mu,'f');if(r.win)stxInc(mu,'w');
+ d.s=d.s||{};stxInc(d.s,r.stage||'?');
+ d.day=d.day||{};const dk=new Date().toISOString().slice(0,10);stxInc(d.day,dk);const ks=Object.keys(d.day).sort();while(ks.length>45)delete d.day[ks.shift()];
+ d.city=ST.city||0;d.diff=ST.diff==null?1:ST.diff;d.own=(ST.own||[]).slice();
+ d.p={};for(const id of d.own){try{const p=prog(id),q=(ST.prog&&ST.prog[id])||{};d.p[id]={lv:p.lv,st:p.st,sl:q.su||0,eq:(q.eq||[]).filter(Boolean)}}catch(e){}}
+ stxSave()}
+{const _sf=startFight;startFight=function(p1,p2,stage,opts){opts=opts||{};const r=_sf(p1,p2,stage,opts);try{const mode=stxMode(opts);if(mode&&game&&game.F){const g=game;g.__st={p1,p2,stage,mode,t0:frame,dd:0,dt:0,su:0,sp:0,sh:0,fa:0};const oe=g.onEnd;g.onEnd=function(win){try{const s=g.__st;if(s&&!s.done){s.done=1;const A=g.F[0],B=g.F[1];stxRecord({p1:s.p1,p2:s.p2,stage:s.stage,mode:s.mode,win:!!win,rw:A.wins||0,rl:B.wins||0,tm:Math.round((frame-s.t0)/60),dd:Math.round(s.dd),dt:Math.round(s.dt),su:s.su,sp:s.sp,sh:s.sh,fa:win&&s.fa?1:0,fd:!win&&s.fa?1:0,fl:win&&(B.wins||0)===0?1:0})}}catch(e){}return oe&&oe.apply(this,arguments)}}}catch(e){}return r}}
+{const _ah2=applyHit;applyHit=function(att,def,dmg,type,o){const h0=def&&def.hp;const r=_ah2(att,def,dmg,type,o);try{const s=game&&game.__st;if(s&&def&&h0>def.hp){const dl=h0-def.hp;if(def===game.F[1])s.dd+=dl;else if(def===game.F[0])s.dt+=dl}}catch(e){}return r}}
+{const _sa2=startAttack;startAttack=function(f,kind){const r=_sa2.apply(this,arguments);try{const s=game&&game.__st;if(s&&f===game.F[0]&&f.atk===kind){if(kind==='super')s.su++;else if(kind==='special')s.sp++;else if(kind==='shot'||kind==='cshot'||kind==='ashot')s.sh++}}catch(e){}return r}}
+{const _cs=cineStart;cineStart=function(k){try{const s=game&&game.__st;if(s)s.fa=1}catch(e){}return _cs.apply(this,arguments)}}
+/* --- екран власника --- */
+async function stxIsOwner(){if(STX.owner!==null)return STX.owner;try{const c=window.claude;const u=c&&c.use?await c.use('user'):null;STX.owner=!!(u&&u.isOwner&&(await u.isOwner()))}catch(e){STX.owner=false}return STX.owner}
+function stxEsc(x){return String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function stxNm(id){return stxEsc((CH[id]&&CH[id].name)||id)}
+const STAR={ari:'Арі',bar:'Бар',build:'Будмайданчик',club:'Клуб Векс',colo:'Колізей',concert:'Концерт',cyber:'Кіберпростір',dawn:'Світанок',docks:'Доки',doll:'Лялькова зала',dunes:'Дюни',hall:'Зала',jungle:'Джунглі',lab:'Лабораторія',market:'Ринок',pent:'Пентхаус',roof:'Дах',shrine:'Святилище',summit:'Вершина',tea:'Чайний будиночок',toxic:'Токсична зона',train:'Потяг',vin:'Вінниця',wagon:'Вагон',waste:'Пустка'};const STMN={duel:'Обраний / випадковий',ladder:'Драбина',city:'Битва (мапа)',pvp:'PvP'};
+async function stxOpen(){let ov=document.getElementById('stxO');if(!ov){ov=document.createElement('div');ov.id='stxO';ov.style.cssText='position:fixed;inset:0;z-index:9999;background:#0b0710;color:#eee;overflow:auto;font:13px/1.35 system-ui,sans-serif;padding:14px 12px 40px';document.body.appendChild(ov)}
+ ov.innerHTML='<div style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><button id="stxX" class="btn" style="min-width:0;padding:6px 12px">◀</button><b style="font-size:16px;color:#ff4d6d">СТАТИСТИКА ГРАВЦІВ</b><span style="opacity:.6">лише для власника</span></div><div id="stxB">Завантаження…</div>';
+ ov.style.display='block';document.getElementById('stxX').onclick=()=>{ov.style.display='none'};
+ const db=await rdb();let docs=[];try{const q=await db.collection('stats').get();docs=q.docs.map(x=>x.data())}catch(e){document.getElementById('stxB').textContent='Немає доступу до статистики.';return}
+ document.getElementById('stxB').innerHTML=stxRender(docs)}
+function stxRender(D){
+ const now=Date.now(),day=864e5,T={f:0,w:0},C={},M={},S={},MU={},LV={},act7=new Set(),act1=new Set(),days={};let pl=0;
+ for(const d of D){if(!d||!d.fights)continue;pl++;T.f+=d.fights||0;T.w+=d.wins||0;if(now-(d.t||0)<7*day)act7.add(d.nick);if(now-(d.t||0)<day)act1.add(d.nick);
+  for(const k in d.day||{})days[k]=(days[k]||0)+d.day[k];
+  for(const id in d.c||{}){const a=d.c[id],b=C[id]=C[id]||{pl:0};b.pl++;for(const k in a)b[k]=(b[k]||0)+a[k]}
+  for(const m in d.m||{}){const a=d.m[m],b=M[m]=M[m]||{f:0,w:0};b.f+=a.f||0;b.w+=a.w||0}
+  for(const s in d.s||{})S[s]=(S[s]||0)+d.s[s];
+  for(const k in d.mu||{}){const a=d.mu[k],b=MU[k]=MU[k]||{f:0,w:0};b.f+=a.f||0;b.w+=a.w||0}
+  for(const id in d.p||{}){const p=d.p[id],b=LV[id]=LV[id]||{n:0,lv:0,st:0,sl:0,max:0,eq:{}};b.n++;b.lv+=p.lv||1;b.st+=p.st||1;b.sl+=p.sl||0;b.max=Math.max(b.max,p.lv||1);for(const e of p.eq||[])b.eq[e]=(b.eq[e]||0)+1}}
+ const pc=(a,b)=>b?Math.round(a/b*100)+'%':'—',av=(a,b,n=1)=>b?(a/b).toFixed(n):'—';
+ const th='style="text-align:left;padding:4px 6px;border-bottom:1px solid #ff4d6d55;color:#ffb3c1;white-space:nowrap"',td='style="padding:4px 6px;border-bottom:1px solid #ffffff14;white-space:nowrap"';
+ const tbl=(h,rows)=>'<div style="overflow-x:auto;margin:6px 0 16px"><table style="border-collapse:collapse;min-width:100%">'+'<tr>'+h.map(x=>`<th ${th}>${x}</th>`).join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>`<td ${td}>${x}</td>`).join('')+'</tr>').join('')+'</table></div>';
+ const H=t=>`<h3 style="margin:14px 0 4px;color:#ffd166;font-size:14px">${t}</h3>`;
+ let o='';
+ o+=`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px">`+[['Гравців',pl],['Активні за 24 год',act1.size],['Активні за 7 днів',act7.size],['Боїв усього',T.f],['Перемог гравців',pc(T.w,T.f)],['Боїв на гравця',av(T.f,pl)]].map(([a,b])=>`<div style="background:#ffffff0d;border:1px solid #ff4d6d44;border-radius:8px;padding:8px"><div style="opacity:.7;font-size:11px">${a}</div><div style="font-size:20px;font-weight:700">${b}</div></div>`).join('')+'</div>';
+ const ids=Object.keys(C).sort((a,b)=>C[b].f-C[a].f);
+ o+=H('Бійці гравців: за кого грають і як');
+ o+=tbl(['Боєць','Боїв','Частка','Гравців','Перемог','Сер. бій, с','Шкода/бій','Отримано/бій','Супер/бій','Спец/бій','Постріл/бій','Фаталіті','Без втрат раунду'],ids.map(id=>{const c=C[id];return[stxNm(id),c.f,pc(c.f,T.f),c.pl,pc(c.w||0,c.f),av(c.tm||0,c.f,0),av(c.dd||0,c.f,0),av(c.dt||0,c.f,0),av(c.su||0,c.f),av(c.sp||0,c.f),av(c.sh||0,c.f),pc(c.fa||0,c.w||0),pc(c.fl||0,c.w||0)]}));
+ const lids=Object.keys(LV).sort((a,b)=>LV[b].lv/LV[b].n-LV[a].lv/LV[a].n);
+ o+=H('Кого прокачують');
+ o+=tbl(['Боєць','Є в гравців','Сер. рівень','Макс. рівень','Сер. зірки','Сер. рівень супера','Імпланти (топ)'],lids.map(id=>{const b=LV[id];const eq=Object.entries(b.eq).sort((x,y)=>y[1]-x[1]).slice(0,3).map(e=>stxEsc(e[0])+'×'+e[1]).join(', ')||'—';return[stxNm(id),b.n,av(b.lv,b.n),b.max,av(b.st,b.n),av(b.sl,b.n),eq]}));
+ const opp={};for(const k in MU){const [a,b]=k.split('|');const x=opp[b]=opp[b]||{f:0,w:0};x.f+=MU[k].f;x.w+=MU[k].w}
+ o+=H('Суперники: проти кого найважче (перемоги гравця)');
+ o+=tbl(['Суперник','Боїв проти','Гравець перемагає'],Object.keys(opp).sort((a,b)=>opp[a].w/opp[a].f-opp[b].w/opp[b].f).map(id=>[stxNm(id),opp[id].f,pc(opp[id].w,opp[id].f)]));
+ o+=H('Пари (мін. 3 бої): гравець → суперник');
+ o+=tbl(['Пара','Боїв','Перемог гравця'],Object.keys(MU).filter(k=>MU[k].f>=3).sort((a,b)=>MU[b].f-MU[a].f).slice(0,40).map(k=>{const [a,b]=k.split('|');return[stxNm(a)+' → '+stxNm(b),MU[k].f,pc(MU[k].w,MU[k].f)]}));
+ o+=H('Режими');
+ o+=tbl(['Режим','Боїв','Перемог'],Object.keys(M).sort((a,b)=>M[b].f-M[a].f).map(m=>[stxEsc(STMN[m]||m),M[m].f,pc(M[m].w,M[m].f)]));
+ o+=H('Арени');
+ o+=tbl(['Арена','Боїв'],Object.keys(S).sort((a,b)=>S[b]-S[a]).map(s=>[stxEsc(STAR[s.replace('st_','')]||s.replace('st_','')),S[s]]));
+ const dk=Object.keys(days).sort().slice(-14);
+ o+=H('Бої по днях (14 днів)');
+ const mx=Math.max(1,...dk.map(k=>days[k]));o+='<div style="display:flex;align-items:flex-end;gap:4px;height:90px;margin:6px 0 4px">'+dk.map(k=>`<div title="${k}: ${days[k]}" style="flex:1;background:#ff4d6d;height:${Math.max(3,days[k]/mx*86)}px;border-radius:3px 3px 0 0"></div>`).join('')+'</div><div style="display:flex;gap:4px;font-size:10px;opacity:.6">'+dk.map(k=>`<div style="flex:1;text-align:center">${k.slice(8)}</div>`).join('')+'</div>';
+ o+=H('Гравці');
+ o+=tbl(['Нік','Боїв','Перемог','Будинок','Бійців','Улюблений','Остання гра'],D.filter(d=>d&&d.fights).sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,60).map(d=>{const fav=Object.keys(d.c||{}).sort((a,b)=>d.c[b].f-d.c[a].f)[0];return[stxEsc(d.nick||'—'),d.fights,pc(d.wins||0,d.fights),d.city||0,(d.own||[]).length,fav?stxNm(fav):'—',d.t?new Date(d.t).toLocaleString('uk-UA',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'—']}));
+ o+='<div style="opacity:.55;font-size:11px;margin-top:10px">Дані пишуться після кожного завершеного бою (крім навчання). Записувати можуть лише ті, хто має доступ на запис до гри.</div>';
+ return o}
+/* кнопка в «Рекордах» — лише власнику */
+setTimeout(async()=>{try{if(!(await stxIsOwner()))return;const nk=document.getElementById('rcNick');if(!nk||document.getElementById('stxBtn'))return;const b=document.createElement('button');b.className='btn';b.id='stxBtn';b.textContent='📊 СТАТИСТИКА';b.onclick=()=>stxOpen();nk.parentNode.appendChild(b)}catch(e){}},2500);
+window.__STX={open:()=>stxOpen(),rec:r=>stxRecord(r),doc:()=>STX.doc};
 
 window.__CITY=()=>CTY;window.__CN=CNODES;window.__CR=(b,h)=>cityRun(b,h);
 
@@ -2051,5 +2122,5 @@ window.__GP=GP;window.__CHT=cardHtml;window.__IMG=()=>IMG;window.__SCV=()=>SC;wi
 setTimeout(()=>{if(loaded<need){}},0);
 })();
 </script>
-<script>(()=>{const t=document.getElementById('title');t.classList.add('alt');const v=t.querySelector('.tbg');if(v){v.removeAttribute('autoplay');try{v.pause()}catch(e){}v.preload='none'}})()</script><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));(()=>{const CV="11.9.10";const chk=()=>fetch("./?vc="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/v11\.\d+\.\d+/);let busy=0;try{const g=window.__G&&__G();busy=!!(g&&g.F&&!document.querySelector(".scr.on"))}catch(e){}if(m&&m[0]!=="v"+CV&&!busy&&!sessionStorage.getItem("upd_"+m[0])){sessionStorage.setItem("upd_"+m[0],1);location.reload()}}).catch(()=>{});addEventListener("load",()=>setTimeout(chk,1500));document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})})()</script></body>
+<script>(()=>{const t=document.getElementById('title');t.classList.add('alt');const v=t.querySelector('.tbg');if(v){v.removeAttribute('autoplay');try{v.pause()}catch(e){}v.preload='none'}})()</script><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));(()=>{const CV="11.10.0";const chk=()=>fetch("./?vc="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/v11\.\d+\.\d+/);let busy=0;try{const g=window.__G&&__G();busy=!!(g&&g.F&&!document.querySelector(".scr.on"))}catch(e){}if(m&&m[0]!=="v"+CV&&!busy&&!sessionStorage.getItem("upd_"+m[0])){sessionStorage.setItem("upd_"+m[0],1);location.reload()}}).catch(()=>{});addEventListener("load",()=>setTimeout(chk,1500));document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})})()</script></body>
 </html>
