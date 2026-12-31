@@ -228,7 +228,7 @@ body.fight #mu,body.fight #fs{display:none}
 <div id="root">
 <div id="wrap"><canvas id="c" width="384" height="216"></canvas></div>
 
-<div id="studio" class="scr on"><video id="stV" autoplay muted playsinline preload="auto" poster="a/studio_logo.webp"><source src="a/studio.webm" type="video/webm"><source src="a/studio.mp4" type="video/mp4"></video></div><div id="title" class="scr alt"><div class="tall"></div><div class="ver">v11.10.0</div><img class="logo" src="a/logo.webp" alt="Хромований кулак Ю-Лія"><div class="menu">
+<div id="studio" class="scr on"><video id="stV" autoplay muted playsinline preload="auto" poster="a/studio_logo.webp"><source src="a/studio.webm" type="video/webm"><source src="a/studio.mp4" type="video/mp4"></video></div><div id="title" class="scr alt"><div class="tall"></div><div class="ver">v11.10.1</div><img class="logo" src="a/logo.webp" alt="Хромований кулак Ю-Лія"><div class="menu">
  <button class="btn" data-go="arcade"><i class="mic" style="background-position:0.000% 0"></i>БИТВА</button>
  <button class="btn" data-go="deck" id="deckB"><i class="mic" style="background-position:16.667% 0"></i>КАРТКИ</button>
  <button class="btn" data-go="recs"><i class="mic" style="background-position:33.333% 0"></i>РЕКОРДИ</button>
@@ -1763,7 +1763,9 @@ function stxMode(o){if(o.tut)return null;if(o.pvp)return'pvp';if('mod' in o)retu
 async function stxLoad(){if(STX.loaded)return STX.doc;const db=await rdb();if(!db)return null;try{const sn=await db.doc('stats/'+RDB.uid).get();STX.doc=sn.exists?JSON.parse(JSON.stringify(sn.data())):{};STX.loaded=1}catch(e){return null}return STX.doc}
 function stxInc(o,k,v){o[k]=(o[k]||0)+(v==null?1:v)}
 async function stxSave(){if(STX.busy){STX.dirty=1;return}STX.busy=1;try{const db=await rdb();if(db&&STX.doc){STX.doc.t=Date.now();await db.doc('stats/'+RDB.uid).set(STX.doc)}}catch(e){}STX.busy=0;if(STX.dirty){STX.dirty=0;stxSave()}}
-async function stxRecord(r){const d=await stxLoad();if(!d)return;
+function stxProf(){const p={};for(const id of ST.own||[]){try{const q=prog(id),x=(ST.prog&&ST.prog[id])||{};p[id]={lv:q.lv,st:q.st,sl:x.su||0,eq:(x.eq||[]).filter(Boolean)}}catch(e){}}return p}
+function stxSheet(r){if(!LB_URL)return;try{const ver=(document.title.match(/v[\d.]+/)||[''])[0];lbFetch({a:'fight',id:devId(),nick:ST.nick||'',mode:r.mode,p1:r.p1,p2:r.p2,stage:r.stage||'',win:r.win?1:0,rw:r.rw,rl:r.rl,tm:r.tm,dd:r.dd,dt:r.dt,su:r.su,sp:r.sp,sh:r.sh,fa:r.fa,fd:r.fd||0,fl:r.fl,city:ST.city||0,diff:ST.diff==null?1:ST.diff,ver});const pj=JSON.stringify(stxProf());if(ST.stxPj!==pj||Date.now()-(ST.stxPt||0)>6*3600e3){lbFetch({a:'prof',id:devId(),nick:ST.nick||'',city:ST.city||0,diff:ST.diff==null?1:ST.diff,own:(ST.own||[]).join(','),p:pj}).then(j=>{if(j&&j.ok){ST.stxPj=pj;ST.stxPt=Date.now();save()}})}}catch(e){}}
+async function stxRecord(r){stxSheet(r);const d=await stxLoad();if(!d)return;
  d.v=1;d.nick=ST.nick||'';d.first=d.first||Date.now();stxInc(d,'fights');if(r.win)stxInc(d,'wins');
  d.m=d.m||{};const m=d.m[r.mode]=d.m[r.mode]||{};stxInc(m,'f');if(r.win)stxInc(m,'w');
  d.c=d.c||{};const c=d.c[r.p1]=d.c[r.p1]||{};stxInc(c,'f');if(r.win)stxInc(c,'w');stxInc(c,'rw',r.rw);stxInc(c,'rl',r.rl);stxInc(c,'tm',r.tm);stxInc(c,'dd',r.dd);stxInc(c,'dt',r.dt);stxInc(c,'su',r.su);stxInc(c,'sp',r.sp);stxInc(c,'sh',r.sh);if(r.fa)stxInc(c,'fa');if(r.fl)stxInc(c,'fl');if(r.fd)stxInc(c,'fd');
@@ -1772,7 +1774,7 @@ async function stxRecord(r){const d=await stxLoad();if(!d)return;
  d.s=d.s||{};stxInc(d.s,r.stage||'?');
  d.day=d.day||{};const dk=new Date().toISOString().slice(0,10);stxInc(d.day,dk);const ks=Object.keys(d.day).sort();while(ks.length>45)delete d.day[ks.shift()];
  d.city=ST.city||0;d.diff=ST.diff==null?1:ST.diff;d.own=(ST.own||[]).slice();
- d.p={};for(const id of d.own){try{const p=prog(id),q=(ST.prog&&ST.prog[id])||{};d.p[id]={lv:p.lv,st:p.st,sl:q.su||0,eq:(q.eq||[]).filter(Boolean)}}catch(e){}}
+ d.p=stxProf();
  stxSave()}
 {const _sf=startFight;startFight=function(p1,p2,stage,opts){opts=opts||{};const r=_sf(p1,p2,stage,opts);try{const mode=stxMode(opts);if(mode&&game&&game.F){const g=game;g.__st={p1,p2,stage,mode,t0:frame,dd:0,dt:0,su:0,sp:0,sh:0,fa:0};const oe=g.onEnd;g.onEnd=function(win){try{const s=g.__st;if(s&&!s.done){s.done=1;const A=g.F[0],B=g.F[1];stxRecord({p1:s.p1,p2:s.p2,stage:s.stage,mode:s.mode,win:!!win,rw:A.wins||0,rl:B.wins||0,tm:Math.round((frame-s.t0)/60),dd:Math.round(s.dd),dt:Math.round(s.dt),su:s.su,sp:s.sp,sh:s.sh,fa:win&&s.fa?1:0,fd:!win&&s.fa?1:0,fl:win&&(B.wins||0)===0?1:0})}}catch(e){}return oe&&oe.apply(this,arguments)}}}catch(e){}return r}}
 {const _ah2=applyHit;applyHit=function(att,def,dmg,type,o){const h0=def&&def.hp;const r=_ah2(att,def,dmg,type,o);try{const s=game&&game.__st;if(s&&def&&h0>def.hp){const dl=h0-def.hp;if(def===game.F[1])s.dd+=dl;else if(def===game.F[0])s.dt+=dl}}catch(e){}return r}}
@@ -1786,7 +1788,7 @@ const STAR={ari:'Арі',bar:'Бар',build:'Будмайданчик',club:'К�
 async function stxOpen(){let ov=document.getElementById('stxO');if(!ov){ov=document.createElement('div');ov.id='stxO';ov.style.cssText='position:fixed;inset:0;z-index:9999;background:#0b0710;color:#eee;overflow:auto;font:13px/1.35 system-ui,sans-serif;padding:14px 12px 40px';document.body.appendChild(ov)}
  ov.innerHTML='<div style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><button id="stxX" class="btn" style="min-width:0;padding:6px 12px">◀</button><b style="font-size:16px;color:#ff4d6d">СТАТИСТИКА ГРАВЦІВ</b><span style="opacity:.6">лише для власника</span></div><div id="stxB">Завантаження…</div>';
  ov.style.display='block';document.getElementById('stxX').onclick=()=>{ov.style.display='none'};
- const db=await rdb();let docs=[];try{const q=await db.collection('stats').get();docs=q.docs.map(x=>x.data())}catch(e){document.getElementById('stxB').textContent='Немає доступу до статистики.';return}
+ let docs=[];const db=await rdb();if(db&&await stxIsOwner()){try{const q=await db.collection('stats').get();docs=q.docs.map(x=>x.data())}catch(e){}}if(LB_URL&&ST.stk){const j=await lbFetch({a:'sum',k:ST.stk});if(j&&j.ok&&Array.isArray(j.docs))docs=docs.concat(j.docs.map(d=>({...d,src:'git'})));else if(!docs.length){document.getElementById('stxB').textContent='Немає доступу до статистики (ключ або адреса таблиці).';return}}if(!docs.length&&!(db&&STX.owner)&&!(LB_URL&&ST.stk)){document.getElementById('stxB').textContent='Немає доступу до статистики.';return}
  document.getElementById('stxB').innerHTML=stxRender(docs)}
 function stxRender(D){
  const now=Date.now(),day=864e5,T={f:0,w:0},C={},M={},S={},MU={},LV={},act7=new Set(),act1=new Set(),days={};let pl=0;
@@ -1823,10 +1825,11 @@ function stxRender(D){
  const mx=Math.max(1,...dk.map(k=>days[k]));o+='<div style="display:flex;align-items:flex-end;gap:4px;height:90px;margin:6px 0 4px">'+dk.map(k=>`<div title="${k}: ${days[k]}" style="flex:1;background:#ff4d6d;height:${Math.max(3,days[k]/mx*86)}px;border-radius:3px 3px 0 0"></div>`).join('')+'</div><div style="display:flex;gap:4px;font-size:10px;opacity:.6">'+dk.map(k=>`<div style="flex:1;text-align:center">${k.slice(8)}</div>`).join('')+'</div>';
  o+=H('Гравці');
  o+=tbl(['Нік','Боїв','Перемог','Будинок','Бійців','Улюблений','Остання гра'],D.filter(d=>d&&d.fights).sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,60).map(d=>{const fav=Object.keys(d.c||{}).sort((a,b)=>d.c[b].f-d.c[a].f)[0];return[stxEsc(d.nick||'—'),d.fights,pc(d.wins||0,d.fights),d.city||0,(d.own||[]).length,fav?stxNm(fav):'—',d.t?new Date(d.t).toLocaleString('uk-UA',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'—']}));
- o+='<div style="opacity:.55;font-size:11px;margin-top:10px">Дані пишуться після кожного завершеного бою (крім навчання). Записувати можуть лише ті, хто має доступ на запис до гри.</div>';
+ o+='<div style="opacity:.55;font-size:11px;margin-top:10px">Дані пишуться після кожного завершеного бою (крім навчання). Джерела: база Claude (гравці з правом запису) і Google Таблиця (усі гравці GitHub-версії).</div>';
  return o}
 /* кнопка в «Рекордах» — лише власнику */
-setTimeout(async()=>{try{if(!(await stxIsOwner()))return;const nk=document.getElementById('rcNick');if(!nk||document.getElementById('stxBtn'))return;const b=document.createElement('button');b.className='btn';b.id='stxBtn';b.textContent='📊 СТАТИСТИКА';b.onclick=()=>stxOpen();nk.parentNode.appendChild(b)}catch(e){}},2500);
+try{const m=location.hash.match(/stats=([a-f0-9]{8,32})/i);if(m){ST.stk=m[1];save();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}setTimeout(()=>stxOpen(),3000)}}catch(e){}
+setTimeout(async()=>{try{if(!ST.stk&&!(await stxIsOwner()))return;const nk=document.getElementById('rcNick');if(!nk||document.getElementById('stxBtn'))return;const b=document.createElement('button');b.className='btn';b.id='stxBtn';b.textContent='📊 СТАТИСТИКА';b.onclick=()=>stxOpen();nk.parentNode.appendChild(b)}catch(e){}},2500);
 window.__STX={open:()=>stxOpen(),rec:r=>stxRecord(r),doc:()=>STX.doc};
 
 window.__CITY=()=>CTY;window.__CN=CNODES;window.__CR=(b,h)=>cityRun(b,h);
@@ -2064,7 +2067,7 @@ function askNick(first){return new Promise(res=>{const i=$('nkIn');i.value=ST.ni
 const RDB={db:null,uid:null,tried:0,ok:null};
 async function rdb(){if(RDB.tried)return RDB.db;RDB.tried=1;try{const c=window.claude;if(!c||!c.use)return null;const db=await c.use('db');const u=await c.use('user');RDB.uid=u&&u.id?await u.id():null;RDB.db=db&&RDB.uid?db:null}catch(e){RDB.db=null}return RDB.db}
 /* Загальна таблиця рекордів через Google Таблицю (Apps Script). Порожній URL — вимкнено */
-const LB_URL='';
+const LB_URL='https://script.google.com/macros/s/AKfycbzMWTGToDFKgrE3Cxjomb9_52FerQ2HT9GxMcrVKNVmL_tMSt8jR0zBpm4_sCKSr9x9/exec';
 function devId(){if(!ST.did){ST.did='d'+Math.random().toString(36).slice(2,10)+Date.now().toString(36);save()}return ST.did}
 function lbQ(o){return Object.entries(o).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&')}
 async function lbFetch(q){if(!LB_URL)return null;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),10000);try{const r=await fetch(LB_URL+'?'+lbQ(q),{signal:ac.signal});if(!r.ok)return null;return await r.json()}catch(e){return null}finally{clearTimeout(tm)}}
@@ -2122,5 +2125,5 @@ window.__GP=GP;window.__CHT=cardHtml;window.__IMG=()=>IMG;window.__SCV=()=>SC;wi
 setTimeout(()=>{if(loaded<need){}},0);
 })();
 </script>
-<script>(()=>{const t=document.getElementById('title');t.classList.add('alt');const v=t.querySelector('.tbg');if(v){v.removeAttribute('autoplay');try{v.pause()}catch(e){}v.preload='none'}})()</script><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));(()=>{const CV="11.10.0";const chk=()=>fetch("./?vc="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/v11\.\d+\.\d+/);let busy=0;try{const g=window.__G&&__G();busy=!!(g&&g.F&&!document.querySelector(".scr.on"))}catch(e){}if(m&&m[0]!=="v"+CV&&!busy&&!sessionStorage.getItem("upd_"+m[0])){sessionStorage.setItem("upd_"+m[0],1);location.reload()}}).catch(()=>{});addEventListener("load",()=>setTimeout(chk,1500));document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})})()</script></body>
+<script>(()=>{const t=document.getElementById('title');t.classList.add('alt');const v=t.querySelector('.tbg');if(v){v.removeAttribute('autoplay');try{v.pause()}catch(e){}v.preload='none'}})()</script><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));(()=>{const CV="11.10.1";const chk=()=>fetch("./?vc="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/v11\.\d+\.\d+/);let busy=0;try{const g=window.__G&&__G();busy=!!(g&&g.F&&!document.querySelector(".scr.on"))}catch(e){}if(m&&m[0]!=="v"+CV&&!busy&&!sessionStorage.getItem("upd_"+m[0])){sessionStorage.setItem("upd_"+m[0],1);location.reload()}}).catch(()=>{});addEventListener("load",()=>setTimeout(chk,1500));document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})})()</script></body>
 </html>
