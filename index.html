@@ -228,7 +228,7 @@ body.fight #mu,body.fight #fs{display:none}
 <div id="root">
 <div id="wrap"><canvas id="c" width="384" height="216"></canvas></div>
 
-<div id="studio" class="scr on"><video id="stV" autoplay muted playsinline preload="auto" poster="a/studio_logo.webp"><source src="a/studio.webm" type="video/webm"><source src="a/studio.mp4" type="video/mp4"></video></div><div id="title" class="scr alt"><div class="tall"></div><div class="ver">v11.16.0</div><div id="nyB" style="position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:5;padding:6px 14px;border:1px solid #ffd84a;border-radius:8px;background:rgba(40,8,20,.85);color:#ffd84a;font:700 12px ui-monospace,monospace;letter-spacing:1px;text-align:center;max-width:92%;width:max-content;box-shadow:0 0 14px rgba(255,80,120,.5)">🎄 НОВОРІЧНА АКЦІЯ · ×2 МОНЕТИ ЗА БОЇ · ПАКЕТ 600 · до 1.01, 22:00</div><img class="logo" src="a/logo.webp" alt="Хромований кулак Ю-Лія"><div class="menu">
+<div id="studio" class="scr on"><video id="stV" autoplay muted playsinline preload="auto" poster="a/studio_logo.webp"><source src="a/studio.webm" type="video/webm"><source src="a/studio.mp4" type="video/mp4"></video></div><div id="title" class="scr alt"><div class="tall"></div><div class="ver">v11.16.1</div><div id="nyB" style="position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:5;padding:6px 14px;border:1px solid #ffd84a;border-radius:8px;background:rgba(40,8,20,.85);color:#ffd84a;font:700 12px ui-monospace,monospace;letter-spacing:1px;text-align:center;max-width:92%;width:max-content;box-shadow:0 0 14px rgba(255,80,120,.5)">🎄 НОВОРІЧНА АКЦІЯ · ×2 МОНЕТИ ЗА БОЇ · ПАКЕТ 600 · до 1.01, 22:00</div><img class="logo" src="a/logo.webp" alt="Хромований кулак Ю-Лія"><div class="menu">
  <button class="btn" data-go="arcade"><i class="mic" style="background-position:0.000% 0"></i>БИТВА</button>
  <button class="btn" data-go="deck" id="deckB"><i class="mic" style="background-position:16.667% 0"></i>КАРТКИ</button>
  <button class="btn" data-go="recs"><i class="mic" style="background-position:33.333% 0"></i>РЕКОРДИ</button>
@@ -1964,6 +1964,8 @@ const FK=648/2048,FLV=[575,1255,1900].map(y=>y*FK-G);// camY для даху, с
 const FIRE={g:null,lv:1,cy:FLV[1],tr:null,cd:0,fx:[],gr:[0,0]};
 if(!STAGES.includes('st_fire'))STAGES.push('st_fire');if(!ALLST.includes('st_fire'))ALLST.push('st_fire');if(!NEWST.includes('st_fire'))NEWST.push('st_fire');ENVM.st_fire='metal';RAIN.st_fire=1;
 const fGap=x=>x>440&&x<530,fStairs=x=>x<175,fLadder=x=>x>500&&x<575;
+function fCam(){const z=camZ*ZB,vl=W/2-W/(2*z),vr=W/2+W/(2*z);return[-vl,WW-vr]}
+function fClamp(){const g=game;if(!g||!g.F)return;for(const f of g.F){if(f.x<30)f.x=30;if(f.x>WW-30)f.x=WW-30}const[a,b]=fCam();if(camX<a)camX=a;if(camX>b)camX=b}
 function fireReset(){FIRE.g=game;FIRE.lv=1;FIRE.cy=FLV[1];FIRE.tr=null;FIRE.cd=240;FIRE.fx=[];for(const f of game.F){f.fdyF=0}}
 function fProp(n,x,y,o){FIRE.fx.push(Object.assign({n,x,y,t:0,l:40,s:.3,vx:0,vy:0,gy:0,al:1},o||{}))}
 function fireDown(vic,att){const c1=FIRE.cy,c2=FLV[FIRE.lv+1];FIRE.tr={k:'down',t:0,c1,c2,vic,att,D:c2-c1,vx:vic.x,ax:att.x};
@@ -1994,13 +1996,13 @@ const _fStep=step;step=function(){const g=game;
     const[x,y,dx]=fMove(m);f.x=x;if(dx>.5)f.face=1;else if(dx<-.5)f.face=-1;f.st=m.d<m.L&&T.t>m.dl?'walk':'idle';f.vx=f.st==='walk'?f.face*2:0;f.t++;f._wy=y}
    const cl=T.M[0],pr=Math.max(0,Math.min(1,(T.c1+G-cl.f._wy)/T.D)),p=e(pr);FIRE.cy=T.c1-T.D*p;
    for(const m of T.M)m.f.fdyF=m.f._wy-FIRE.cy-G;
-   {const tx=Math.max(0,Math.min(WW-W,(cl.f.x*2+T.M[1].f.x)/3-W/2));camX+=(tx-camX)*.15}
+   {const[ca,cb]=fCam(),tx=Math.max(ca,Math.min(cb,(cl.f.x*2+T.M[1].f.x)/3-W/2));camX+=(tx-camX)*.15}
    if(T.t%10===0)sfx('env_metal_0',.22);
    if(done&&T.t>20){FIRE.lv--;FIRE.cy=T.c2;FIRE.tr=null;FIRE.cd=600;for(const f of g.F){f.fdyF=0;f.y=G;f.vy=0;f.vx=0;f.st='idle';f.t=0}const[A,B]=g.F;A.face=B.x>A.x?1:-1;B.face=-A.face}}
-  return}
+  fClamp();return}
  const pre=g.F.map(f=>f.y>=G-1&&!f.atk);
  _fStep();
- if(game!==g||g.mode!=='fight')return;
+ if(game!==g)return;fClamp();if(g.mode!=='fight')return;
  if(FIRE.cd>0)FIRE.cd--;const R=g.round;if(!R||R.phase!=='fight'||R.over||FIRE.cd>0)return;
  const[A,B]=g.F;
  for(const f of g.F){const o=f===A?B:A;
@@ -2024,7 +2026,7 @@ function fireFg(){const z=camZ*ZB,vl=W/2-W/(2*z),vr=W/2+W/(2*z),vw=vr-vl;
   let base=G;if(T&&T.k==='down'){base=e.wy===2?G+(T.c2-FIRE.cy):G+(T.c1-FIRE.cy)}
   const y=base+e.y+e.vy*t+e.gy*t*t*(e.wy===1?1:0)*1;ctx.save();ctx.globalAlpha=Math.max(0,Math.min(1,(e.l-t)/8));if(e.add)ctx.globalCompositeOperation='lighter';
   const w=m[2]*e.s,h=m[3]*e.s;ctx.drawImage(PI,m[0],m[1],m[2],m[3],Math.round(e.x-camX-w/2),Math.round(y-h/2),Math.round(w),Math.round(h));ctx.restore()}
- const C=fImg('fire_fg');FIRE.fa=(FIRE.fa==null?1:FIRE.fa)+(((FIRE.tr&&FIRE.tr.k==='up')?.35:1)-(FIRE.fa==null?1:FIRE.fa))*.12;if(C){ctx.globalAlpha=FIRE.fa;const Wc=Math.max(700,(vw-70)/.66+110),t=Math.max(0,Math.min(1,camX/Math.max(1,WW-W))),x0=vl+30-.14*Wc,x1=vr-30-.8*Wc,xc=x0+(x1-x0)*t,yc=226-Wc-(FIRE.cy-FLV[2])*1.08;
+ const C=fImg('fire_fg');FIRE.fa=(FIRE.fa==null?1:FIRE.fa)+(((FIRE.tr&&FIRE.tr.k==='up')||(game&&game.F&&game.F.some(f=>f.x<95||f.x>WW-95))?.4:1)-(FIRE.fa==null?1:FIRE.fa))*.12;if(C){ctx.globalAlpha=FIRE.fa;const Wc=Math.max(700,(vw-70)/.66+110),t=(()=>{const[ca,cb]=fCam();return Math.max(0,Math.min(1,(camX-ca)/Math.max(1,cb-ca)))})(),x0=vl+30-.14*Wc,x1=vr-30-.8*Wc,xc=x0+(x1-x0)*t,yc=226-Wc-(FIRE.cy-FLV[2])*1.08;
   ctx.drawImage(C,Math.round(xc),Math.round(yc),Math.round(Wc),Math.round(Wc))}
  ctx.restore()}
 window.__FIRE=FIRE;
@@ -2326,5 +2328,5 @@ const CC={};function spr(i,s){const k=i+'_'+s+'_'+D;if(CC[k])return CC[k];const 
 setTimeout(()=>{if(loaded<need){}},0);
 })();
 </script>
-<script>(()=>{const t=document.getElementById('title');t.classList.add('alt');const v=t.querySelector('.tbg');if(v){v.removeAttribute('autoplay');try{v.pause()}catch(e){}v.preload='none'}})()</script><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));(()=>{const CV="11.16.0";const chk=()=>fetch("./?vc="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/v11\.\d+\.\d+/);let busy=0;try{const g=window.__G&&__G();busy=!!(g&&g.F&&!document.querySelector(".scr.on"))}catch(e){}if(m&&m[0]!=="v"+CV&&!busy&&!sessionStorage.getItem("upd_"+m[0])){sessionStorage.setItem("upd_"+m[0],1);location.reload()}}).catch(()=>{});addEventListener("load",()=>setTimeout(chk,1500));document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})})()</script></body>
+<script>(()=>{const t=document.getElementById('title');t.classList.add('alt');const v=t.querySelector('.tbg');if(v){v.removeAttribute('autoplay');try{v.pause()}catch(e){}v.preload='none'}})()</script><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));(()=>{const CV="11.16.1";const chk=()=>fetch("./?vc="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/v11\.\d+\.\d+/);let busy=0;try{const g=window.__G&&__G();busy=!!(g&&g.F&&!document.querySelector(".scr.on"))}catch(e){}if(m&&m[0]!=="v"+CV&&!busy&&!sessionStorage.getItem("upd_"+m[0])){sessionStorage.setItem("upd_"+m[0],1);location.reload()}}).catch(()=>{});addEventListener("load",()=>setTimeout(chk,1500));document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})})()</script></body>
 </html>
